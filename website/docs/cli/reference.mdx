@@ -518,7 +518,7 @@ transpositions). 12-tet.
 melodroid table progression --origin-keys 0 4 7 (--target-keys 3 7 10 | --target-shape 0 4 7 | --complement) \
   [--min-notes 2] [--max-notes 7] [--shapes-only] \
   [--min-subset-notes 2] \
-  [--collapse-isomorphic] [--pool-maximal] \
+  [--collapse-isomorphic] [--pool-maximal] [--name-composites] \
   [--drop-collapsed none|origin|target|both] \
   [--max-size 24] [--max-prime 5] [--max-lcm 24]
 ```
@@ -548,23 +548,36 @@ melodroid table progression --origin-keys 0 4 7 --target-keys 3 7 10 \
 ```
 
 ```text
-               {0, 4, 7} → {3, 7, 10}
-┌─────────────────────┬────────┬───────────────────┐
-│ Origin              │ Bridge │ Target            │
-├─────────────────────┼────────┼───────────────────┤
-│ 15@7                │ 15@7   │ 15@7              │
-│ {15@4, 24@0,5}      │ 2@0    │ {15@2, 24@3,8}    │
-│ {15@11, 24@7}       │ 2@0    │ {15@2, 24@3,8,10} │
-│ …                   │ …      │ …                 │
-│ 15@7                │ 18@10  │ {24@3,8}          │
-└─────────────────────┴────────┴───────────────────┘
-progression: {0, 4, 7} → {3, 7, 10} · placement · minSubsetNotes=2 · 12-tet
+       {0, 4, 7} → {3, 7, 10}
+┌─────────────────────────────────────┐
+│ Progressions                        │
+├─────────────────────────────────────┤
+│ 15@7                                │
+│ {15@4, 24@0,5}·2@0·{15@2, 24@3,8}   │
+│ …                                   │
+│ 15@7·18@10·{24@3,8}                 │
+└─────────────────────────────────────┘
+progression: {0, 4, 7} → {3, 7, 10} · placement · minSubsetNotes=2 · bridges: … · 12-tet
 ```
 
-Single-placement rows come first (one placement across all three columns), then bridged
-`{P_A, …} | S | {P_B, …}` rows (origins and targets sharing the bridge `S` are brace-listed); the
-footer reports the reach (`placement` here). A `--target-shape` sweep instead prints a
-`Root | Progressions` table, one row per root `0..11`.
+Both `--target-keys` and `--target-shape` compact the progressions into a single **Progressions**
+column (`--target-shape` adds a `Root` column, one row per root `0..11`). Each line is a progression:
+a bare placement label (`15@7`) is a single placement holding both chords; a `{P_A, …}·S·{P_B, …}`
+line is a bridged progression (origins and targets sharing the bridge `S` are brace-listed); an
+`↑`-prefixed line is a composite-tier link. The footer reports the reach (`placement` here).
+
+With `--name-composites` a bridged / composite-tier line is relabelled by the composite scale it
+spans — the stable union `P_A ∪ P_B` named `{Short}@{Anchor}` when it lands on a catalog scale (so
+the many `S`-variant triplets fold to one named line), else the raw `P_A·S·P_B` is kept. Single
+placements always stay `{Lcm}@{At}`:
+
+```text
+melodroid table progression --origin-keys 0 2 4 7 8 9 11 --target-keys 0 2 4 5 7 9 11 \
+  --min-subset-notes 4 --name-composites
+# the nine 15@11·S·24@0 bridges fold to one line:
+│ hm@9 │
+scales: M=major, hm=harmonic minor, mm=melodic minor, bb=bebop dominant, hM=harmonic major, b=major blues
+```
 
 #### Options
 
@@ -580,6 +593,7 @@ footer reports the reach (`placement` here). A `--target-shape` sweep instead pr
 | `--min-subset-notes` | `2` | minimum size of a bridging subset `S`; raise to surface dead ends |
 | `--collapse-isomorphic` | off | relabel each placement to its power-of-2 representative, then dedupe |
 | `--pool-maximal` | off | keep only the maximal `P_A` / `P_B` / `S` |
+| `--name-composites` | off | name a bridged / composite line by its composite scale (`{Short}@{Anchor}`) when it matches; cosmetic, legend in footer |
 | `--drop-collapsed` | `none` | drop unstable collapsed placements: `none` / `origin` / `target` / `both` |
 | `--max-size` | `24` | good-fraction size limit (which families are generated) |
 | `--max-prime` | `5` | good-fraction prime limit |
@@ -616,10 +630,10 @@ axis:
 
 #### Option details
 
-- **`--target-keys`** — prints the **Origin | Bridge | Target** table above; which of the three
+- **`--target-keys`** — prints the single-column **Progressions** table above; which of the three
   reach tiers appears (placement / composite / unreachable) is how you read the connection.
 - **`--target-shape`** — a *shape* is a transposition class (necklace): `0 4 7` and `5 9 0` are the
-  same shape. Sweeps all 12 roots into a `Root | Progressions` table.
+  same shape. Sweeps all 12 roots into a `Root | Progressions` table (same cell format).
 - **`--complement`** — lists only the targets that stay **unreachable**; shapes reachable at every
   root are omitted (an empty result means the whole `--min-notes`..`--max-notes` range is reachable).
 - **`--min-subset-notes`** — `S` is the subset shared by `P_A` and `P_B` that bridges them (and a
@@ -631,6 +645,11 @@ axis:
 - **`--pool-maximal`** — drops any `P_A` / `P_B` / `S` contained in another, keeping only the
   maximal ones; a chord's placement is kept as *all* its incomparable maximal parents, so one bridge
   can appear under more than one parent. Decluttering only — never changes reach.
+- **`--name-composites`** — label **form** only (never which progressions appear): a bridged /
+  composite-tier line whose spanned composite scale (the stable union `P_A ∪ P_B`) matches a catalog
+  scale reads as `{Short}@{Anchor}` (legend in footer), folding the `S`-variant triplets of that
+  pair to one line; unmatched lines keep `P_A·S·P_B`, and single placements always keep `{Lcm}@{At}`.
+  Ignored with `--complement`.
 - **`--drop-collapsed`** — `lcm-15` / `lcm-20` placements are *unstable*: when their collapse key is
   a chord tone the placement has already collapsed to a smaller pattern (the
   [preference principle](/docs/music/preference)), so it is not a valid bridge. `origin` / `target`

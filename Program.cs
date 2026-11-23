@@ -887,6 +887,12 @@ class Program
             DefaultValueFactory = _ => "none",
         };
 
+        var progressionNameCompositesOption = new Option<bool>("--name-composites")
+        {
+            Description = "Label form only (bridged & composite-tier progressions): name the composite scale each spans — the stable union P_A ∪ P_B relabelled {Short}@{Anchor} via the named-scale catalog when it lands on one (folding the S-variant triplets, since the union ignores which S was chosen), else keep the raw P_A·S·P_B constituents. Single-placement progressions always keep {Lcm}@{At}. Does not change which progressions appear or the reach. Ignored with --complement. Default off.",
+            DefaultValueFactory = _ => false,
+        };
+
         var progressionCommand = new Command(
             "progression",
             "Placement progressions and composite placement progressions between two 12-tet chords. A placement progression connects the chords through a triplet of LCM-family placements (origin placement → bridge → target placement), in two shapes: one placement holds both chords (origin = bridge = target), or two placements P_A ⊇ origin, P_B ⊇ target are bridged by a shared subset family S of ≥ --min-subset-notes keys (P_A·S·P_B). When no placement progression exists, a composite placement progression may still host the move — a composite scale (the key-union of two bridged placements) containing it. Prints the required origin→target pair's placement-progression triplets as unified origin/bridge/target rows (placement reach), or its composite-scale hosts (composite reach), or reports it unreachable. Bridge lists are raw by default; --collapse-isomorphic and --pool-maximal declutter them without changing reachability. 12-tet only.");
@@ -904,6 +910,7 @@ class Program
         progressionCommand.Add(progressionCollapseIsomorphicOption);
         progressionCommand.Add(progressionPoolMaximalOption);
         progressionCommand.Add(progressionDropCollapsedOption);
+        progressionCommand.Add(progressionNameCompositesOption);
         progressionCommand.SetAction(parse =>
         {
             var maxSize = parse.GetValue(maxSizeOption);
@@ -920,6 +927,7 @@ class Program
             var collapseIsomorphic = parse.GetValue(progressionCollapseIsomorphicOption);
             var poolMaximal = parse.GetValue(progressionPoolMaximalOption);
             var dropCollapsedString = parse.GetValue(progressionDropCollapsedOption) ?? "none";
+            var nameComposites = parse.GetValue(progressionNameCompositesOption);
 
             if (maxSize < 1) { AnsiConsole.MarkupLine("[red]--max-size must be ≥ 1.[/]"); return 1; }
             if (maxPrime < 2) { AnsiConsole.MarkupLine("[red]--max-prime must be ≥ 2.[/]"); return 1; }
@@ -1008,7 +1016,7 @@ class Program
                 }
                 ProgressionTableRenderer.RenderShape(
                     dedupOrigin, shape, minSubsetNotes, collapseIsomorphic, poolMaximal,
-                    dropCollapsed.Value, rows);
+                    dropCollapsed.Value, rows, nameComposites);
                 return 0;
             }
 
@@ -1018,7 +1026,7 @@ class Program
                 collapseIsomorphic, poolMaximal, dropCollapsed.Value);
             ProgressionTableRenderer.RenderPair(
                 dedupOrigin, dedupTarget, minSubsetNotes, collapseIsomorphic, poolMaximal,
-                dropCollapsed.Value, reach, triplets);
+                dropCollapsed.Value, reach, triplets, nameComposites);
             return 0;
         });
 

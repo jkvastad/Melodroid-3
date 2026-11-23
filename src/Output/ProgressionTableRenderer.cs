@@ -5,10 +5,13 @@ namespace Melodroid_3.Output;
 
 public static class ProgressionTableRenderer
 {
-    // One ordered chord pair rendered as its progression triplets (unified origin/bridge/target rows —
-    // single-placement progressions first, then bridged, each sorted by bridge/origin/target). In the
-    // composite tier (reach = Composite) the same triplets are the placement progression between the two
-    // key sets' constituent placements; only the heading announces that. Unreachable prints a note.
+    // One ordered chord pair rendered as its progression triplets, compacted into a single
+    // Progressions column (the same ProgressionCell compaction a --target-shape sweep uses per root):
+    // single-placement progressions as the bare placement label, then bridged progressions factored
+    // around their shared bridge S (or, with nameComposites, the named composite scale each spans). In
+    // the composite tier (reach = Composite) the same triplets are the placement progression between
+    // the two key sets' constituent placements; the heading announces that and each line is "↑"-marked.
+    // Unreachable prints a note.
     public static void RenderPair(
         IReadOnlyCollection<int> origin,
         IReadOnlyCollection<int> target,
@@ -18,6 +21,7 @@ public static class ProgressionTableRenderer
         CollapseFilter dropCollapsed,
         ProgressionReach reach,
         IReadOnlyList<ProgressionTriplet> triplets,
+        bool nameComposites = false,
         IAnsiConsole? console = null)
     {
         console ??= AnsiConsole.Console;
@@ -34,29 +38,8 @@ public static class ProgressionTableRenderer
 
             var table = new Table()
                 .Title($"{originStr} → {targetStr}")
-                .AddColumn("Origin")
-                .AddColumn("Bridge")
-                .AddColumn("Target");
-
-            // Single-placement progressions first: one per placement holding both chords
-            // (Origin = Bridge = Target, nothing to factor), ordered by bridge then origin then target.
-            var single = triplets
-                .Where(t => t.Principle == ProgressionPrinciple.Superset)
-                .OrderBy(t => Key(t.Bridge))
-                .ThenBy(t => Key(t.Origin))
-                .ThenBy(t => Key(t.Target));
-            foreach (var t in single)
-            {
-                table.AddRow(Label(t.Origin), Label(t.Bridge), Label(t.Target));
-            }
-
-            // Bridged progressions: factor both Origin and Target around a shared Bridge (GroupSubsetPairs).
-            var bridged = triplets.Where(t => t.Principle == ProgressionPrinciple.Subset);
-            foreach (var (origins, bridge, targets) in GroupSubsetPairs(bridged))
-            {
-                table.AddRow(origins, bridge, targets);
-            }
-
+                .AddColumn("Progressions");
+            table.AddRow(ProgressionCell(reach, triplets, nameComposites, 12));
             console.Write(table);
 
             RenderSummary(triplets, reach, console);
@@ -70,6 +53,8 @@ public static class ProgressionTableRenderer
             $"[grey]progression: {originStr} → {targetStr} · {reach.ToString().ToLowerInvariant()} · " +
             $"minSubsetNotes={minSubsetNotes} · bridges: {BridgeMode(collapseIsomorphic, poolMaximal)} · " +
             $"drop-collapsed: {dropCollapsed.ToString().ToLowerInvariant()} · 12-tet[/]");
+        if (nameComposites)
+            console.MarkupLine($"[grey]scales: {NamedScales.Legend()}[/]");
     }
 
     // A target *shape* swept across all 12 root positions against a fixed origin: roots are rows
@@ -86,6 +71,7 @@ public static class ProgressionTableRenderer
         bool poolMaximal,
         CollapseFilter dropCollapsed,
         IReadOnlyList<(int Root, ProgressionReach Reach, IReadOnlyList<ProgressionTriplet> Triplets)> rows,
+        bool nameComposites = false,
         IAnsiConsole? console = null)
     {
         console ??= AnsiConsole.Console;
@@ -95,13 +81,15 @@ public static class ProgressionTableRenderer
             .AddColumn("Root")
             .AddColumn("Progressions");
         foreach (var row in rows)
-            table.AddRow(row.Root.ToString(), ProgressionCell(row.Reach, row.Triplets));
+            table.AddRow(row.Root.ToString(), ProgressionCell(row.Reach, row.Triplets, nameComposites, 12));
         console.Write(table);
 
         console.MarkupLine(
             $"[grey]progression: {KeySet(origin)} → {KeySet(shape)} shape · all roots · " +
             $"minSubsetNotes={minSubsetNotes} · bridges: {BridgeMode(collapseIsomorphic, poolMaximal)} · " +
             $"drop-collapsed: {dropCollapsed.ToString().ToLowerInvariant()} · 12-tet[/]");
+        if (nameComposites)
+            console.MarkupLine($"[grey]scales: {NamedScales.Legend()}[/]");
     }
 
     // The complement of the progression relation for a fixed origin: every target shape (necklace) over a
@@ -156,14 +144,18 @@ public static class ProgressionTableRenderer
             $"drop-collapsed: {dropCollapsed.ToString().ToLowerInvariant()} · 12-tet[/]");
     }
 
-    // One root's progressions compacted into a multi-line cell string, reusing the same compaction as
-    // RenderPair: single-placement triplets (Origin = Bridge = Target) as the bare placement label,
-    // then bridged triplets factored around their shared bridge S ({origins}·S·{targets}). In the
+    // Progressions compacted into a multi-line cell string, shared by RenderPair (one pair) and
+    // RenderShape (one root): single-placement triplets (Origin = Bridge = Target) as the bare
+    // placement label — never named — then bridged triplets. With nameComposites off they are factored
+    // around their shared bridge S ({origins}·S·{targets}); with it on each bridged/composite triplet's
+    // spanned composite scale is named ({Short}@{Anchor} when the stable union P_A ∪ P_B lands on a
+    // catalog scale, else the raw P_A·S·P_B), via CompositeProgressions.CompositeLabels. In the
     // composite tier (reach = Composite) the triplets link the two sides' constituent placements; each
     // line is prefixed "↑" so the cell shape still reads the reach (bare/·  = placement, ↑ = composite,
     // — = unreachable).
     private static string ProgressionCell(
-        ProgressionReach reach, IReadOnlyList<ProgressionTriplet> triplets)
+        ProgressionReach reach, IReadOnlyList<ProgressionTriplet> triplets,
+        bool nameComposites, int ktet)
     {
         if (triplets.Count == 0) return "—";
 
@@ -173,9 +165,12 @@ public static class ProgressionTableRenderer
             .Distinct()
             .OrderBy(SortKey)
             .ToList();
-        foreach (var (origins, bridge, targets) in
-            GroupSubsetPairs(triplets.Where(t => t.Principle == ProgressionPrinciple.Subset)))
-            lines.Add($"{origins}·{bridge}·{targets}");
+        if (nameComposites)
+            lines.AddRange(CompositeProgressions.CompositeLabels(triplets, ktet));
+        else
+            foreach (var (origins, bridge, targets) in
+                GroupSubsetPairs(triplets.Where(t => t.Principle == ProgressionPrinciple.Subset)))
+                lines.Add($"{origins}·{bridge}·{targets}");
 
         var prefix = reach == ProgressionReach.Composite ? "↑" : "";
         return string.Join("\n", lines.Select(l => prefix + l));
@@ -271,8 +266,6 @@ public static class ProgressionTableRenderer
     }
 
     private static string Label(Placement p) => $"{p.Lcm}@{p.At}";
-
-    private static (int Lcm, int At) Key(Placement p) => (p.Lcm, p.At);
 
     private static string KeySet(IReadOnlyCollection<int> keys) =>
         "{" + string.Join(", ", keys.OrderBy(k => k)) + "}";
