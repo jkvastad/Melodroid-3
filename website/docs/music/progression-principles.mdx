@@ -35,6 +35,10 @@ Such a walk where origin and target shares at least one key motivates the idea o
 Thus a placement progression can be written as a triplet consisting of the origin, bridge and target placements containing the notes of two successive pulses.
 Note that origin, bridge and target can all be the same placement, e.g. three chord song C F G can be seen as movements entirely within 24@0.
 
+Note also that unstable placements i.e. lcm 15 and 20 are not barred from the definition of placement progressions.
+These are likely of importance as an origin, where their constituents can be used for frequency invariance, 
+but less useful as a target, where their collapsing keys can force preference for adjacent lcm 24 perceptions.
+
 ### Examples
 **C to Eb (4@0 → 4@3)**
 
@@ -81,8 +85,13 @@ While not useful for sustaining melody or chords, the collapsing key still allow
 ## Composite Scales
 
 In the preference chapter we touched on the non-lcm scales of blues and harmonic minor,
-which produce coherent melodies while being neither lcm sets nor subsets.
-As we shall see these turn out to be composite scales — ambigous unions of adjacent placements.
+which produce coherent melodies while being neither lcm-sets nor -subsets.
+Such non-lcm scales can produce key sets at a given pulse which do not map to any placement, while still being of obvious musical importance due to their historic prevalence,
+thus rendering placement progressions inadequate.
+
+However, as we shall see, many of these non-lcm scales turn out to be composite scales — ambigous unions of adjacent placements.
+
+* A **composite scale** is the union of two distinct placements joined by a shared subset placement in the global placement graph.
 
 This moves us into the field of Auditory Scene Analysis. 
 ASA relates to problems of decomposing multiple sounds into a scene of origins for those sounds.
@@ -91,8 +100,29 @@ A characteristic such phenomena is the [Cocktail Party Effect](https://en.wikipe
 A similar problem appears in HPT when a set of frequencies has several competing interpretations.
 The brain might try to handle such a situation as separate streams or voices, producing composite scales.
 
-While any two (or more) placements could be used to construct composite scales, motivated by frequency invariance as the guiding principle of progression,
-we will focus on composites which adhere to the placement progression rule: instead of two consecutive placements, we will look at the union of two placements at a given time.
+We should also specificy what ambigous placements mean. 
+Most key sets we have looked at so far indeed have several viable placements.
+
+In the preference chapter I argued that the isomorphic lcm families have quite similar sound due to preference.
+I will now argue that perception of harmony depends on which reference point (placement root) the brain settles on and which primes constitute the placement WPL.
+
+As in the preference chapter I conjecture that the brain tries to map a given key set to a placement in the cheapest way. 
+The costs are the total length and the prime-smoothness (smaller primes are cheaper) of the placement WPL.
+
+Due to the constraints of human hearing discussed in the good fractions chapter, the ballpark for primes is 1 to 5, and for WPL length is 1 to 24.
+This predicts that 2-smooth WPLs should be the most desired mappings, which I argue is the reason for their perception of stability:
+
+TODO: audio example of lcm 2, 4 and 8
+TODO: for each lcm leq 12, note if subset or isomorphic to the 2-smooth lcm 8, thus accounting for their stable sound (e.g. the sound of lcm 6 might just be the sound of lcm 8)
+
+If perception favors 2-smooth WPLs, is it possible to force perception of prime 3 and prime 5 wpls?
+
+TODO: examples forcing prime 3 and prime 5 (if possible?)
+
+There also seems to be a pulling sensation when a key sets preferred WPL (shorter, smoother) is virtual and not a sounding key.
+
+TODO: examples of key sets with virtual placement roots to show pull
+
 
 Using the [`table composite-scales`](/docs/cli/reference#composite-scales) command we can enumerate such composite scales.
 Starting with the largest shared subsets, `--min-subset-notes 6` yields:

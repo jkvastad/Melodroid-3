@@ -4,16 +4,25 @@ As a POC we could have a virtual programmable LED keyboard which shows a piano r
 
 * Note that there is a high severity vulnerability in serialize-javascript <=7.0.4 which is a false alarm because the only input which could be rce is on build side. Just wait for docusaurus to patch it out. Do not npm audit fix --force, which would attempt a breaking major upgrade.
 
+* dig into composite scales:
+* what exactly is ambiguity? moste key sets have several full matches. 
+There seems to be something special about the subset placements joining two larger placements, but also resolution under preference - i.e. we remove collapsing keys which would provide tonic and fifth.
+Perhaps it is about key sets resolving iff they have a prime-5-free parse that contains the 1/1 fraction (no virtual placement roots).
+* preference might answer ambiguity - perhaps having a 5 in the wpl causes the minor feel, and having a virtual fundamental causes a pull. Perfect fifth > bass > expectation establishes fundamental (compare 15/24 collapse, bebop/blues, major/minor triads).
+* There might lie an answer in bebop and blues as to why it seems harder to go from min@0 to maj@0 rather than the reverse, since the distinguishing key between the constituent lcm 24s and lcm 18 is the minor/major third.
+
 * section on pragmatic music i.e. 
  * chord melody - what keys imply what perceptions based on current chord?
  * Tiling and recreation - can we find the patterns of a song and then randomly draw from that pattern to produce a similar feel?
  * Preference and improv - e.g. running chord-melody for 0 4 7 there are multiple options for parsing key 3 but it seems to be the bebop@5 (24@5,10) which dominates with its blues subset?
  * Theory should indicate how min@0 is quite similar to 4@8 - i.e. doing 4@8 -> min@8 pre-cadence to 4@3 is same feel as min@0 -> min@8 -> 4@3
 
-* progression should have a "--name-composites" option
 * What does escalation mean in the progression command? I.e.
 dotnet run -- table progression --origin-keys 0 3 7 --target-shape 0 4 7 --min-subset-notes 6 --collapse-isomorphic --pool-maximal --drop-collapsed target
 gives  "9    │ ↑15@6" - escalation normally is just a way to show that a placement progression does not exist but a composite placement progression does exist.
+* Why doesn't min@0 -> 4@0 progress through hm@4? Apparently table progression does not search for "a scale that contains both chords." It searches for a progression: a placement holding the origin chord, bridged to a placement holding the target chord. If the constituents of a composite scale do not individually carry target and origin chord there can be no bridge.
+* the converse progression 4@0 -> min@0 seems much easier/natural, as if there is an assymetry of progression. Why is this? Something to do with preference perhaps?
+* progression min@0 -> 4@0 shows hm@5 despite it lacking key 3 since it is 24@8 · 18@10 · 15@7 and 24@8 has key 3.
 
 ## Related Research - Consonance (related-research/consonance.mdx)
 TODO: Triad experiment from ""Timbral effects on consonance disentangle psychoacoustic mechanisms and suggest perceptual origins for musical scales"" with a slider for overtone stretch and a two-dimensional surface where the user can move a mouse to adjust intervals (as in their study 5). This way a user can listen to triad chord consonance.
