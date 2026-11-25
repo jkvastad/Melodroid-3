@@ -3,6 +3,7 @@ sidebar_position: 5
 description: How subsequent frequencies morph to produce progressions.
 ---
 
+import Player from '@site/src/components/Player';
 import RhythmPatternPlayer from '@site/src/components/RhythmPatternPlayer';
 
 # Progression Principles
@@ -112,17 +113,91 @@ The costs are the total length and the prime-smoothness (smaller primes are chea
 Due to the constraints of human hearing discussed in the good fractions chapter, the ballpark for primes is 1 to 5, and for WPL length is 1 to 24.
 This predicts that 2-smooth WPLs should be the most desired mappings, which I argue is the reason for their perception of stability:
 
-TODO: audio example of lcm 2, 4 and 8
-TODO: for each lcm leq 12, note if subset or isomorphic to the 2-smooth lcm 8, thus accounting for their stable sound (e.g. the sound of lcm 6 might just be the sound of lcm 8)
+| WPL | Keys | Chord |
+| :--- | :--- | :--- |
+| 2 | 0 7 | <Player keys={[0, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 7" /> |
+| 4 | 0 4 7 | <Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 4 7" /> |
+| 8 | 0 4 7 11 14 | <Player keys={[0, 4, 7, 11, 14]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 4 7 11 14" /> |
+
+Every good-fraction family with WPL ≤ 12 has a 2-smooth reading — the small ones (1–6) as a
+literal subset of an lcm-8 placement anchored on one of their own sounding keys, the larger
+isomorphic ones (9, 10, 12) by renormalisation onto lcm 8:
+
+| WPL | Factor | 2-smooth reading | Root (sounding) |
+| :--- | :--- | :--- | :--- |
+| 1  | 1    | ⊂ 8@0 | 0 (C) |
+| 2  | 2    | ⊂ 8@0 | 0 (C) |
+| 3  | 3    | ⊂ 8@5 | 5 (F) |
+| 4  | 2²   | ⊂ 8@0 | 0 (C) |
+| 5  | 5    | ⊂ 8@8 | 8 (Ab) |
+| 6  | 2·3  | ⊂ 8@5 | 5 (F) |
+| 8  | 2³   | 8@0   | 0 (C) |
+| 9  | 3²   | ≅ 8   | isomorphism |
+| 10 | 2·5  | ≅ 8   | isomorphism |
+| 12 | 2²·3 | ≅ 8   | isomorphism |
+
+These are the lcm families proper: a general key set, however, need not be a family.
+Such a key set may sit in a 2-smooth placement only with a non-sounding root, or in higher-prime placements
+only, or in no placement at all.
 
 If perception favors 2-smooth WPLs, is it possible to force perception of prime 3 and prime 5 wpls?
 
-TODO: examples forcing prime 3 and prime 5 (if possible?)
+Let's look at four cases:
 
-There also seems to be a pulling sensation when a key sets preferred WPL (shorter, smoother) is virtual and not a sounding key.
+1. **2-smooth with sounding root.**   
+   
+   The major triad `{0 4 7} ⊂ 8@0`, root C sounding.
 
-TODO: examples of key sets with virtual placement roots to show pull
+   <Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 4 7" />
 
+2. **2-smooth with virtual root** 
+   
+   The minor triad `{0 3 7}` has just one lcm-8 placement, a virtual `8@8`. 
+   Its sounding-root placements at key 0 and 3 are the more expensive isomorphisms 10@0 and 12@3, and at key 7 we have lcm 15.   
+
+   TODO:
+   What does the brain do here? 
+   Does it perceive 8@8 despite no sounding key? 
+   Does it fall back to 10@0, the smallest sounding wpl?
+   Does it fall back to 12@3, the smoothest sounding wpl?
+   Does it instead discard the isomorphisms, by virtue of being isomorphic to lcm 8 but lacking the root at 8, and instead perceive 15@7?
+
+   Perhaps 0 3 7 forces prime 5 into the wpl and this is perceived as the "minor" sensation.
+
+   <Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 3 7" />
+
+3. **No 2-smooth placement** 
+   The major pentatonic `{0 2 4 7 9}` lies in no lcm-8 placement. 
+   Its cheapest sounding placements are the 3-smooth 18@2,7, followed by 24@0,7 and lastly 15@4.
+
+   TODO:
+   This might force prime 3. Is it the smallest key set with 3-smooth placements but no 2-smooth placement?
+
+   <Player keys={[0, 2, 4, 7, 9]} fundamental={174.61} gain={0.8} instrumentToggle label="▶ 0 2 4 7 9" />
+
+4. **No placement at all — no single reading.** The diminished seventh `{0 3 6 9}` sits in no
+   lcm family (nor does the harmonic minor), so perception cannot settle on one pattern and
+   splits into streams — the composite scales below.
+
+   <Player keys={[0, 3, 6, 9]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 3 6 9 — no placement" />
+
+TODO: how are placements forced? Existance of perfect fifth (1/1 + 3/2)? 
+A higher prime is forced when a key set denies the cheap 2-smooth sounding-root reading:
+a virtual 2-smooth root (the minor triad) or no 2-smooth placement at all (the pentatonic).
+
+There seems to be a pulling sensation when a key sets preferred WPL (shorter, smoother) is virtual and not a sounding key:
+
+| | Keys | Chord |
+| :--- | :--- | :--- |
+| Minor third — weak anchor, little pull | 0 3 | <Player keys={[0, 3]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 3" /> |
+| Minor triad — fifth asserts C, Ab virtual → pull | 0 3 7 | <Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 3 7" /> |
+| Sounding the virtual root Ab (−4) → pull releases | −4 0 3 7 | <Player keys={[-4, 0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ -4 0 3 7" /> |
+
+The bare third barely pulls — perhaps with no fifth, 0 as root is only weakly asserted. 
+The fifth could make C a firm anchor, causing the virtual Ab to become a live, unmet demand. 
+Supplying Ab in the bass would then supply the missing fundamental and the pull resolves into a bright Ab major seventh.
+
+TODO: example with blues and bebop to show pull without minor feel.
 
 Using the [`table composite-scales`](/docs/cli/reference#composite-scales) command we can enumerate such composite scales.
 Starting with the largest shared subsets, `--min-subset-notes 6` yields:
