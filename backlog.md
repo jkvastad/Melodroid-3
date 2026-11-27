@@ -4,6 +4,10 @@ As a POC we could have a virtual programmable LED keyboard which shows a piano r
 
 * Note that there is a high severity vulnerability in serialize-javascript <=7.0.4 which is a false alarm because the only input which could be rce is on build side. Just wait for docusaurus to patch it out. Do not npm audit fix --force, which would attempt a breaking major upgrade.
 
+* Rhythmpatternplayer, allow negative numbers in chord script props
+
+* is defaultInstrument="piano" for InstrumentToggle really the best way? Why not e.g. InstrumentToggle="piano"? How do other props do it (there is value in being coherent)?
+
 * dig into composite scales:
 * what exactly is ambiguity? moste key sets have several full matches. 
 There seems to be something special about the subset placements joining two larger placements, but also resolution under preference - i.e. we remove collapsing keys which would provide tonic and fifth.

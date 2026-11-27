@@ -15,6 +15,7 @@ export type VoicingPlayerProps = {
   oscillator?: 'sine' | 'triangle' | 'square' | 'sawtooth'; // default 'sine'
   gain?: number; // linear amplitude multiplier, default 1 (e.g. 0.8 = 80%)
   instrumentToggle?: boolean; // show a Sine/Piano selector (adds the sampled piano); default false
+  defaultInstrument?: 'sine' | 'piano'; // initial selector value when instrumentToggle is set; default 'sine'
 };
 
 export default function VoicingPlayer({
@@ -27,6 +28,7 @@ export default function VoicingPlayer({
   oscillator = 'sine',
   gain = 1,
   instrumentToggle = false,
+  defaultInstrument = 'sine',
 }: VoicingPlayerProps) {
   const synthRef = useRef<Tone.PolySynth | null>(null);
   // Output gain the synth runs through, so stop() can ramp the level to zero
@@ -40,7 +42,9 @@ export default function VoicingPlayer({
   // arpeggio scheduling below is instrument-agnostic. Kept on its own gain node for the fade.
   const pianoRef = useRef<Tone.Sampler | null>(null);
   const pianoGainRef = useRef<Tone.Gain | null>(null);
-  const [instrument, setInstrument] = useState<'sine' | 'piano'>('sine');
+  // The selector starts on `defaultInstrument` (default 'sine'); a page opts an individual toggle
+  // into Piano per-player. Players with no selector only ever play sine.
+  const [instrument, setInstrument] = useState<'sine' | 'piano'>(defaultInstrument);
   const [pianoLoading, setPianoLoading] = useState(false);
   const sampleBase = useBaseUrl(PIANO_SAMPLE_PATH);
 

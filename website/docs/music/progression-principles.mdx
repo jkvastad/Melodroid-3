@@ -105,25 +105,25 @@ We should also specificy what ambigous placements mean.
 Most key sets we have looked at so far indeed have several viable placements.
 
 In the preference chapter I argued that the isomorphic lcm families have quite similar sound due to preference.
-I will now argue that perception of harmony depends on which reference point (placement root) the brain settles on and which primes constitute the placement WPL.
+I will now argue that perception of harmony depends on which reference point (placement root) the brain settles on and which primes make up that placement's LCM (the LCM of its good-fraction denominators).
 
-As in the preference chapter I conjecture that the brain tries to map a given key set to a placement in the cheapest way. 
-The costs are the total length and the prime-smoothness (smaller primes are cheaper) of the placement WPL.
+As in the preference chapter I conjecture that the brain maps a given key set to the cheapest *supported* reading — the lowest-LCM good-fraction family a reasonably complete subset of the sounding notes fills. 
+The costs are the total length and the prime-smoothness (smaller primes are cheaper) of that placement's LCM; the perfect fifth `3/2` is the strongest single root-anchor, with the bass and recent context breaking ties only when the support is thin.
 
-Due to the constraints of human hearing discussed in the good fractions chapter, the ballpark for primes is 1 to 5, and for WPL length is 1 to 24.
-This predicts that 2-smooth WPLs should be the most desired mappings, which I argue is the reason for their perception of stability:
+Due to the constraints of human hearing discussed in the good fractions chapter, the ballpark for primes is 1 to 5, and for LCM length is 1 to 24.
+This predicts that 2-smooth LCMs should be the most desired mappings, which I argue is the reason for their perception of stability:
 
-| WPL | Keys | Chord |
+| LCM | Keys | Chord |
 | :--- | :--- | :--- |
 | 2 | 0 7 | <Player keys={[0, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 7" /> |
 | 4 | 0 4 7 | <Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 4 7" /> |
 | 8 | 0 4 7 11 14 | <Player keys={[0, 4, 7, 11, 14]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 4 7 11 14" /> |
 
-Every good-fraction family with WPL ≤ 12 has a 2-smooth reading — the small ones (1–6) as a
+Every good-fraction family with LCM ≤ 12 has a 2-smooth reading — the small ones (1–6) as a
 literal subset of an lcm-8 placement anchored on one of their own sounding keys, the larger
 isomorphic ones (9, 10, 12) by renormalisation onto lcm 8:
 
-| WPL | Factor | 2-smooth reading | Root (sounding) |
+| LCM | Factor | 2-smooth reading | Root (sounding) |
 | :--- | :--- | :--- | :--- |
 | 1  | 1    | ⊂ 8@0 | 0 (C) |
 | 2  | 2    | ⊂ 8@0 | 0 (C) |
@@ -140,66 +140,255 @@ These are the lcm families proper: a general key set, however, need not be a fam
 Such a key set may sit in a 2-smooth placement only with a non-sounding root, or in higher-prime placements
 only, or in no placement at all.
 
-If perception favors 2-smooth WPLs, is it possible to force perception of prime 3 and prime 5 wpls?
+### Prime perception
 
-Let's look at four cases:
+Only primes 2, 3 and 5 are available for constructing LCMs. 
+When the brain decides on a placement root for a given key set, the perceived **color** of those keys could be set by the largest LCM prime:
 
-1. **2-smooth with sounding root.**   
-   
-   The major triad `{0 4 7} ⊂ 8@0`, root C sounding.
+- prime **2 → bright**
+- prime **3 → open**
+- prime **5 → dark** (the "minor" sensation)
 
-   <Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 4 7" />
+For example, looking at intervals, the major third is `5/4` and the minor third is `6/5` — the same prime 5, but the major third keeps
+it in the numerator (denominator 4, bright) while the minor third pushes it into the denominator, thus contributing to the placement LCM
+(denominator 5, dark). 
+The sixths repeat this one step milder: major sixth `5/3` (denominator 3, open) versus minor
+sixth `8/5` (denominator 5, dark).
 
-2. **2-smooth with virtual root** 
-   
-   The minor triad `{0 3 7}` has just one lcm-8 placement, a virtual `8@8`. 
-   Its sounding-root placements at key 0 and 3 are the more expensive isomorphisms 10@0 and 12@3, and at key 7 we have lcm 15.   
+| Color | Keys | Chord |
+| :--- | :--- | :--- |
+| bright — prime 2 | 0 7 | <Player keys={[0, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 7" /> |
+| bright — prime 2 | 0 4 | <Player keys={[0, 4]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 4" /> |
+| open — prime 3 | 0 9 | <Player keys={[0, 9]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 9" /> |
+| open — prime 3 | 0 5 7 | <Player keys={[0, 5, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 5 7" /> |
+| dark — prime 5 | 0 3 | <Player keys={[0, 3]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 3" /> |
+| dark — prime 5 | 0 8 | <Player keys={[0, 8]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 8" /> |
 
-   TODO:
-   What does the brain do here? 
-   Does it perceive 8@8 despite no sounding key? 
-   Does it fall back to 10@0, the smallest sounding wpl?
-   Does it fall back to 12@3, the smoothest sounding wpl?
-   Does it instead discard the isomorphisms, by virtue of being isomorphic to lcm 8 but lacking the root at 8, and instead perceive 15@7?
+Note how the dyad octave complements sound different - 0 9 is brighter than 0 3 and 0 4 is brighter than 0 8, hinting that bass influences choice of placement.
 
-   Perhaps 0 3 7 forces prime 5 into the wpl and this is perceived as the "minor" sensation.
+The color is clearest in a bare dyad, but in a progression the root is not re-chosen on every chord.
+It is settled on the downbeat and held through the meter, so the same keys can stay dark even where
+an isolated chord would sound bright. The famous *James Bond* theme shows this off: a minor third 0 3
+is held under a moving top voice, 0 3 7, 0 3 8, 0 3 9, 0 3 8, and the whole line stays dark. Coming
+off the opening C minor the root stays C across each chord, even though 0 3 8 on its own is a bright
+Ab major.
 
-   <Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 3 7" />
+<RhythmPatternPlayer
+  meter="4 4 4 4"
+  subdivisions="4"
+  bpm={139}
+  instrument="piano"
+  script={[
+    {chord: [0, 3, 7], keys: [0, 3, 7], label: '0 3 7'},
+    {chord: [0, 3, 8], keys: [0, 3, 8], label: '0 3 8'},
+    {chord: [0, 3, 9], keys: [0, 3, 9], label: '0 3 9'},
+    {chord: [0, 3, 8], keys: [0, 3, 8], label: '0 3 8'},
+  ]}
+/>
 
-3. **No 2-smooth placement** 
-   The major pentatonic `{0 2 4 7 9}` lies in no lcm-8 placement. 
-   Its cheapest sounding placements are the 3-smooth 18@2,7, followed by 24@0,7 and lastly 15@4.
+Adding key 10 to the 0 3 8 chords flips them bright. The set 0 3 8 10 fills four of the five keys of
+8@8, an Ab chord with an added ninth, and by [preference](/docs/music/preference) the prime-2 Ab
+placement wins out, moving the root off C for the rest of the meter — the same minor-to-major
+reinterpretation as sounding Ab under 0 3 7, reached from above.
 
-   TODO:
-   This might force prime 3. Is it the smallest key set with 3-smooth placements but no 2-smooth placement?
+<RhythmPatternPlayer
+  meter="4 4 4 4"
+  subdivisions="4"
+  bpm={139}
+  instrument="piano"
+  script={[
+    {chord: [0, 3, 7], keys: [0, 3, 7], label: '0 3 7'},
+    {chord: [0, 3, 8, 10], keys: [0, 3, 8, 10], label: '0 3 8 10 · bright'},
+    {chord: [0, 3, 9], keys: [0, 3, 9], label: '0 3 9'},
+    {chord: [0, 3, 8, 10], keys: [0, 3, 8, 10], label: '0 3 8 10 · bright'},
+  ]}
+/>
 
-   <Player keys={[0, 2, 4, 7, 9]} fundamental={174.61} gain={0.8} instrumentToggle label="▶ 0 2 4 7 9" />
+### Counting bright placements
 
-4. **No placement at all — no single reading.** The diminished seventh `{0 3 6 9}` sits in no
-   lcm family (nor does the harmonic minor), so perception cannot settle on one pattern and
-   splits into streams — the composite scales below.
+A key set is fully bright when it sits inside an lcm 8 placement `8@k = {k, k+2, k+4, k+7, k+11}`,
+since then every fractions denominator is a power of 2.
+Only four good fractions carry a prime 5 denominator: keys 1, 3, 8 and 10 (16/15, 6/5, 8/5, 9/5) relative root 0.
+Each of these fit some 8@k relative another root key: 
 
-   <Player keys={[0, 3, 6, 9]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 3 6 9 — no placement" />
+* 0 1 (16/15, 15@0) -> 0 1 3 5 8 (8@1)
+* 0 3 (6/5, 5@0) -> 0 1 3 5 8 (8@1), 0 3 (6/5, 5@0) -> 0 3 7 8 10 (8@8)
+* 0 8 (8/5, 5@0) -> 0 1 3 5 8 (8@1), 0 8 (8/5, 5@0) -> 0 3 7 8 10 (8@8), 
+* 0 10 (9/5, 5@0) -> 0 3 7 8 10 (8@8), 0 10 (9/5, 5@0) -> 0 2 5 9 10 (8@10)
 
-TODO: how are placements forced? Existance of perfect fifth (1/1 + 3/2)? 
-A higher prime is forced when a key set denies the cheap 2-smooth sounding-root reading:
-a virtual 2-smooth root (the minor triad) or no 2-smooth placement at all (the pentatonic).
+If a key set only has a bright color when part of an lcm 8 placement, of the 4095 non-empty key sets, how many bright key sets are there?
 
-There seems to be a pulling sensation when a key sets preferred WPL (shorter, smoother) is virtual and not a sounding key:
+Fixing the reference placement `8@0 = {0 2 4 7 11}`, every bright key set is a subset of it, or a
+transposition of one of its subsets onto another of the twelve 8@k. So behind the 4095 key sets there
+are really only the 31 non-empty subsets of a single placement:
+
+* the fifth 0 7
+* the major triad 0 4 7
+* the minor triad 4 7 11 (virtual root)
+* the major seventh 0 4 7 11
+* the added-ninth pentad 0 2 4 7 11 (8@0)
+
+How many of the twelve 8@k placements contain a given key set then gives a measure of ambiguity:
+
+| type | total key sets | # 8@k containers |
+| :--- | :--- | :--- |
+| a single note (8@0,1,5,8,10) | 12 | 5 |
+| the fifth (0 7 - 8@0,5,8) | 12 | 3 |
+| the major triad (0 4 7 - 8@0 and 8@5) | 48 | 2 |
+| the pentad 0 2 4 7 11 (8@0) or a minor triad 4 7 11 (8@0) | 180 | 1 |
+| everything else | 3843 | 0 |
+
+A bright placement holds only five keys and no tritone, the one interval lcm 8 lacks, so any key set of
+six or more keys, or any with a tritone, fits none of them. This makes only 252 of the 4095 key sets
+bright.
+
+### Pull
+
+I propose that a key set sounds at rest when the cheapest placement it maps to is anchored on a sounding key. 
+When a cheaper placement exists but its root is not sounding, a pulling sensation emerges.
+
+This can be heard with a major/minor chord. The major triad 0 4 7 sits in 8@0 with its root sounding,
+so it is at rest. The minor triad 0 3 7 cheapest container is 8@8, whose root (key 8) is not sounding, so it
+pulls towards 8 while the sounding 10@0 gives a dark color.
 
 | | Keys | Chord |
 | :--- | :--- | :--- |
-| Minor third — weak anchor, little pull | 0 3 | <Player keys={[0, 3]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 3" /> |
-| Minor triad — fifth asserts C, Ab virtual → pull | 0 3 7 | <Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ 0 3 7" /> |
-| Sounding the virtual root Ab (−4) → pull releases | −4 0 3 7 | <Player keys={[-4, 0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle label="▶ -4 0 3 7" /> |
+| Major triad — root sounding, at rest, bright | 0 4 7 | <Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7" /> |
+| Minor triad — root virtual (8@8), pulls, dark | 0 3 7 | <Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7" /> |
 
-The bare third barely pulls — perhaps with no fifth, 0 as root is only weakly asserted. 
-The fifth could make C a firm anchor, causing the virtual Ab to become a live, unmet demand. 
-Supplying Ab in the bass would then supply the missing fundamental and the pull resolves into a bright Ab major seventh.
+Bright key sets can also produce a pull:
 
-Perhaps pull is cause by a desire to renormalise to the key sets smoothest placement, and color (minor/major) is from the smallest sounding wpl?
+| | Keys | Chord |
+| :--- | :--- | :--- |
+| D E G — root C not sounding, pulls yet bright | 2 4 7 | <Player keys={[2, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 2 4 7" /> |
+| C D E G — root C now sounding, settled | 0 2 4 7 | <Player keys={[0, 2, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 7" /> |
 
-TODO: example with blues and bebop to show pull without minor feel.
+The triad 2 4 7 leans towards a C that is not sounding yet stays bright, so pull and color are
+separate, and sounding that C settles it without changing the color. The minor triad ties the two
+together:
+
+| | Keys | Chord |
+| :--- | :--- | :--- |
+| Minor third — soft pull towards keys 1 and 8 | 0 3 | <Player keys={[0, 3]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3" /> |
+| Minor triad — firm pull to key 8, dark | 0 3 7 | <Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7" /> |
+| Sounding Ab (−4) — bright, pull released | −4 0 3 7 | <Player keys={[-4, 0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ -4 0 3 7" /> |
+
+Sounding the minor triad's absent root Ab (−4) releases the pull and turns the chord bright, 
+since from Ab the minor third 6/5 becomes Ab's own major third 5/4.
+
+How firmly a key set pulls follows from the count.
+A key set in just one 8@k with a silent root pulls firmly to that root (the minor triad to key 8); 
+one in several pulls weakly towards each — 
+the minor third 0 3 sits in both 8@1 and 8@8, leaning softly towards keys 1 and 8, as do the minor sixths 0 8 and 0 10. 
+So the bare third barely pulls while the full triad pulls hard.
+
+Since perception settles on the cheapest placement that is reasonably complete, adding a note can
+shift the color either way:
+
+| | Keys | Chord |
+| :--- | :--- | :--- |
+| Major third — bright (4@0) | 0 4 | <Player keys={[0, 4]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4" /> |
+| Adding key 9 makes A minor the cheapest triad — dark (10@9) | 0 4 9 | <Player keys={[0, 4, 9]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 9" /> |
+| Adding key 7 completes C major — open (12@0) | 0 4 7 9 | <Player keys={[0, 4, 7, 9]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 9" /> |
+
+### Resolving a pull needs the fifth
+
+Supplying an absent root as a bass note is not always enough on its own; a fifth is a stronger cue. 
+Doubling Ab under the minor sixth, −4 0 8, stays dark, while adding Ab's fifth Eb, 0 3 8,
+completes Ab major and brightens.
+
+That dark colour only appears when C is heard as the root, so the sixth has to be primed: a leading
+C minor chord fixes C first, and re-primes the dark on every loop.
+
+<RhythmPatternPlayer
+  meter="4 4 4 4"
+  subdivisions="4"
+  bpm={90}
+  instrument="piano"
+  script={[
+    {chord: [0, 3, 7], keys: [0, 3, 7], label: 'Cm · dark'},
+    {chord: [0, 8], keys: [0, 8], label: '0 8 · dark'},
+    {chord: [-4, 0, 8], keys: [-4, 0, 8], label: '−4 0 8 · still dark'},
+    {chord: [0, 3, 8], keys: [0, 3, 8], label: '0 3 8 · Ab major, bright'},
+  ]}
+/>
+
+The sixth has a second bright root, Db major (1 5 8), since 0 8 sits in both 8@8 (Ab) and 8@1 (Db).
+
+<RhythmPatternPlayer
+  meter="4 4 4 4"
+  subdivisions="4"
+  bpm={90}
+  instrument="piano"
+  script={[
+    {chord: [0, 3, 7], keys: [0, 3, 7], label: 'Cm · dark'},
+    {chord: [0, 8], keys: [0, 8], label: '0 8 · dark'},
+    {chord: [-4, 0, 8], keys: [-4, 0, 8], label: '−4 0 8 · still dark'},
+    {chord: [1, 5, 8], keys: [1, 5, 8], label: '1 5 8 · Db major, bright'},
+  ]}
+/>
+
+A bare fifth is itself root-ambiguous — `0 7` reads as `3/2` (lower note root) or `4/3` (upper note
+root), both low-prime — so it settles without committing to bright or open, and needs its third to
+pin the color.
+
+### Streams
+
+When a key set sits in no good-fraction family at all (the diminished triad 0 3 6 and the diminished
+seventh 0 3 6 9, both built on the tritone) there is no single root to pull towards. 
+Such a key set may hae subsets pointing at different roots, which the brain may hold as competing voices per the Auditory Scene Analysis we began with.
+
+<Player keys={[0, 3, 6, 9]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 6 9 — no placement" />
+
+Even here there are weak targets: the major triads a semitone above each note, which is the
+traditional leading-tone resolution. The diminished seventh is symmetric, with four such targets, and
+sounding one target's fifth tips it that way, here towards E major (4 8 11):
+
+<RhythmPatternPlayer
+  meter="4 4 4"
+  subdivisions="4"
+  bpm={90}
+  instrument="piano"
+  script={[
+    {chord: [0, 3, 6, 9], keys: [0, 3, 6, 9], label: '0 3 6 9 · dim7'},
+    {chord: [-1, 3, 6, 9], keys: [-1, 3, 6, 9], label: '-1 3 6 9 · B7'},
+    {chord: [4, 8, 11], keys: [4, 8, 11], label: '4 8 11 · E major'},
+  ]}
+/>
+
+Such multitudes of competing subset placements is handled by composite scales, which the rest of the chapter maps out.
+
+Finally, swing could be this ambiguity of placements played out in time. The root is settled on the beat and held
+through it, as the pulsed nature of [rhythm](/docs/related-research/rhythm) would suggest, so a blue
+note landing outside the current 8@k tips the color for that beat and releases on the next, the parse
+rocking back and forth with the pulse.
+
+A blues line is this swing in action, and a full twelve-bar blues strings it out over the I, IV and V.
+Each chord stays a bright major triad — C (8@0), F (8@5), G (8@7) — while the melody draws from that
+chord's own major-blues scale, leaning on its blue third (Eb over C, Ab over F, Bb over G, each outside
+the chord's 8@k). The marked keys show those blue thirds biting and releasing against the bright triads.
+
+<RhythmPatternPlayer
+  meter="4 4 4 4 4 4 4 4 4 4 4 4"
+  subdivisions="4"
+  bpm={110}
+  instrument="piano"
+  markKeys={[3, 8, 10]}
+  script={[
+    {chord: [0, 4, 7], keys: [0, 2, 3, 4, 7, 9], label: 'C'},
+    {chord: [0, 4, 7], keys: [0, 2, 3, 4, 7, 9], label: 'C'},
+    {chord: [0, 4, 7], keys: [0, 2, 3, 4, 7, 9], label: 'C'},
+    {chord: [0, 4, 7], keys: [0, 2, 3, 4, 7, 9], label: 'C'},
+    {chord: [0, 5, 9], keys: [0, 2, 5, 7, 8, 9], label: 'F'},
+    {chord: [0, 5, 9], keys: [0, 2, 5, 7, 8, 9], label: 'F'},
+    {chord: [0, 4, 7], keys: [0, 2, 3, 4, 7, 9], label: 'C'},
+    {chord: [0, 4, 7], keys: [0, 2, 3, 4, 7, 9], label: 'C'},
+    {chord: [2, 7, 11], keys: [2, 4, 7, 9, 10, 11], label: 'G'},
+    {chord: [0, 5, 9], keys: [0, 2, 5, 7, 8, 9], label: 'F'},
+    {chord: [0, 4, 7], keys: [0, 2, 3, 4, 7, 9], label: 'C'},
+    {chord: [2, 7, 11], keys: [2, 4, 7, 9, 10, 11], label: 'G'},
+  ]}
+/>
 
 Using the [`table composite-scales`](/docs/cli/reference#composite-scales) command we can enumerate such composite scales.
 Starting with the largest shared subsets, `--min-subset-notes 6` yields:
