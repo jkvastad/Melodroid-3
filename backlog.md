@@ -1,8 +1,17 @@
 # General
+* Note that there is a high severity vulnerability in serialize-javascript <=7.0.4 which is a false alarm because the only input which could be rce is on build side. Just wait for docusaurus to patch it out. Do not npm audit fix --force, which would attempt a breaking major upgrade.
+
 * chord-melody could perhaps be used with a programmable LED keyboard to show which scales are available from pressed keys. 
 As a POC we could have a virtual programmable LED keyboard which shows a piano roll on the screen, reads midi input and lights up keys, so the player can watch the screen while playing if there is no physical LED keyboard.
 
-* Note that there is a high severity vulnerability in serialize-javascript <=7.0.4 which is a false alarm because the only input which could be rce is on build side. Just wait for docusaurus to patch it out. Do not npm audit fix --force, which would attempt a breaking major upgrade.
+* Redo narrative in preference and principles chapters:
+ * Start from the harshness problem of lcm 15/20 in listening to lcms and go back to "small wpl is good, perhas small prime is good too? all lcm leq 12 have lcm 8 parse"
+ * note that stacking in tones for lcm 15/20 works no problem while staying inside an 8 (perhaps already here pull and colors starts to appear). Works while inside 24 or 18 as well?
+ * go into primes as colors and virtual roots as pull
+ * explore mechanisms for deciding placement - bass, perfect fifth, cheap lcm.
+ * this then leads into progression principles - on one hand frequency invariance, on the other there might also be invariance of placement root and primes
+ * finish up with the complex composite placements
+ * lastly onto implementations with chord melody and tiling of songs for finding placement patterns
 
 * Rhythmpatternplayer, allow negative numbers in chord script props
 
