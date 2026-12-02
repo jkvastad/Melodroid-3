@@ -25,7 +25,8 @@ Looking back at [the placement structure](/docs/music/placements) we see that fo
 The same goes for sets of frequencies - there are often multiple full matches for a given set.
 Faced with such a multitude of ambiguous interpretations of frequencies, the brain might employ heuristic preference to reduce competing possibilities.
 
-## A principle of preference
+## Percepts of harmony
+
 As we noted in the placements chapter, placements are the basis of perception by mapping frequency sets to patterns.
 The main features of a placement are:
 
@@ -33,6 +34,175 @@ The main features of a placement are:
 * LCM size
 * LCM constituent primes
 
+If the brain looks for cheap patterns one could argue that the cheapest key sets use only prime 2, have small lcm sizes and a sounding root.
+The most expensive patterns would instead require a virtual (non-sounding) root, prime 5 usage and a large size (i.e. lcm 15).
+
+These features might then map to percepts - mental objects which the brain produces from our senses.
+Comparing sounding to virtual roots I experience a pulling sensation which suggests to me the mechanism behind cadences, swing and blues, and chord progressions.
+Constituent primes on the other hand seem to evoke a certain flavor or color based on the highest prime in the placement:
+
+* Prime 5 bound gives the darker/sader minor color 
+* Prime 3 bound gives a sort of open or carefree color
+* Prime 2 bound gives the brighter/relaxed major color.
+
+LCM size surprisingly does not seem to produce any percept - 
+perhaps it is simply a go/no go kind of feature, where if the pattern becomes too big there simply no longer is any percept at all.
+
+To investigate such percepts we need to isolate them.
+
+### Color
+Isolating a feature-to-percept relationship is not trivial since e.g. looking at the simplest good fraction interval of 0 7 we have 38 possible placements:
+
+| LCM \ root | 0 | 2 | 3 | 4 | 5 | 7 | 8 | 9 | 10 | 11 |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 2  | 2  |    |    |    |    |    |    |    |    |    |
+| 3  |    |    |    |    |    | 3  |    |    |    |    |
+| 4  | 4  |    |    |    |    |    |    |    |    |    |
+| 5  |    |    |    | 5  |    |    |    | 5  |    |    |
+| 6  | 6  |    |    |    |    | 6  |    |    |    |    |
+| 8  | 8  |    |    |    | 8  |    | 8  |    |    |    |
+| 9  |    | 9  |    |    |    | 9  |    |    | 9  |    |
+| 10 | 10 |    |    | 10 |    |    |    | 10 |    |    |
+| 12 | 12 |    | 12 |    |    | 12 |    |    |    |    |
+| 15 |    | 15 |    | 15 |    | 15 |    | 15 |    | 15 |
+| 18 | 18 | 18 |    |    | 18 | 18 |    |    | 18 |    |
+| 20 | 20 |    |    | 20 |    |    |    | 20 |    |    |
+| 24 | 24 |    | 24 |    | 24 | 24 | 24 |    | 24 |    |
+
+Listening to the interval, what exactly is it we perceive?
+
+<Player keys={[0, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 7" />
+
+Personally i would describe it as a bright settled sound.
+
+We could be hearing 2@0 - the smallest LCM with the smallest prime with a sounding root.
+A contender is 3@7 which also maps the keys perfectly but has a larger lcm, prime and higher root position.
+
+For comparison we can listen to 0 4 7 with its 23 possible placements:
+
+<Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7" />
+
+It sounds quite similar to 0 7 with candidate percepts 2@0 and 3@7.
+The keys 0 4 7 perfectly map to both 3@7 or 4@0 - so which one is it we perceive? 
+
+* If prime size decides perception we would hear 2@0 and 4@0
+* If root position decides perception we would hear 2@0 and 4@0, or 3@7
+* If LCM size decides perception we would hear 2@0 and 3@7 - 
+ an incongruity with having different colors per prime since 0 7 and 0 4 7 sound quite alike compared to, say, a minor chord.
+
+Of course there might be some sort of context-dependent interaction between the placement features ultimately deciding perception, 
+but for simplicity an exploration of isolated cause-effect seems an appropiate start.
+
+Observing 0 7 and 0 4 7 implies that LCM size is a less likely decider than root position or prime size.
+What about prime size versus root position?
+
+Let's compare 0 3 7, 0 4 7, and 0 5 7.
+
+<Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7" />
+<Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7" />
+<Player keys={[0, 5, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 5 7" />
+
+I would describe the perception of 0 3 7 as dark and slightly restless, 0 4 7 as bright and settled, and 0 5 7 as open and restless - a kind of hopeful or anticipating feel.
+At root 0 their placements are 10@0, 4@0 and 6@0.
+If root position was a sole decider of color these examples would yield similar feel instead of their quite different perceptions.
+
+This leaves prime size as a last contender for a direct mapping between color and feature.
+
+We can test root position more directly. The major triad inverted as 0 4 7, 4 7 12 and 7 12 16 moves the lowest note each time, but every inversion still sounds bright. Transposing it to 5 9 0 also keeps it bright:
+
+<Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7" />
+<Player keys={[4, 7, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 4 7 12" />
+<Player keys={[7, 12, 16]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 7 12 16" />
+
+On the other hand 4 7 12 and 4 7 11 have the same bass note 4 but different colors, bright and dark:
+
+<Player keys={[4, 7, 11]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 4 7 11" />
+
+So the color does not seem to come from the bass or the root position. It follows the set of keys, which leaves the prime as the remaining feature to look at.
+
+### Color
+
+To isolate the prime we make two assumptions: that each prime maps to one color, and that the color comes from a placement whose root is sounding.
+A key set then has an inventory of such sounding-root placements, often with different primes. Which one is actually heard is the selection, which we leave open for now.
+All we need is that the color is the color of one of the primes in the inventory.
+
+The three triads above are not enough on their own. 0 4 7 has all three primes in its inventory: `4@0` (2), `3@7` (3) and `5@4` (5, rooted on the sounding E). So it fits several prime to color assignments and cannot decide between them.
+We instead want key sets with fewer primes in their inventory. The idea is that if two key sets with different inventories have the same color, that color belongs to the prime they have in common.
+
+| Color | Keys | Chord | Sounding-root placements (prime) | Listen |
+| :--- | :--- | :--- | :--- | :--- |
+| **bright** | 0 4 | major third | `4@0` (2), `5@4` (5) | <Player keys={[0, 4]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4" /> |
+| **bright** | 0 7 | perfect fifth | `2@0` (2), `3@7` (3) | <Player keys={[0, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 7" /> |
+| **bright** | 0 4 7 | major triad | `4@0` (2), `3@7` (3), `5@4` (5) | <Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7" /> |
+| **open** | 0 9 | major sixth | `3@0` (3), `5@9` (5) | <Player keys={[0, 9]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 9" /> |
+| **open** | 0 5 7 | sus4 | `6@0` (3), `8@5` (2), `9@7` (3) | <Player keys={[0, 5, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 5 7" /> |
+| **dark** | 0 3 | minor third | `5@0` (5), `3@3` (3) | <Player keys={[0, 3]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3" /> |
+| **dark** | 0 8 | minor sixth | `5@0` (5), `4@8` (2) | <Player keys={[0, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 8" /> |
+| **dark** | 0 3 7 | minor triad | `10@0` (5), `12@3` (3), `15@7` (5) | <Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7" /> |
+
+Taking the pairs:
+
+* bright: 0 4 has primes {2, 5} and 0 7 has {2, 3}. The prime they share is 2.
+* open: 0 9 has {3, 5} and 0 5 7 has {2, 3}. The prime they share is 3. Note that 0 9 has no prime 2 so it cannot be bright, and 0 5 7 has no prime 5 so it cannot be dark.
+* dark: 0 3 has {3, 5} and 0 8 has {2, 5}. The prime they share is 5. The minor triad 0 3 7 {3, 5} is a third example.
+
+This gives bright for prime 2, open for prime 3 and dark for prime 5. The major triad 0 4 7 is bright too, but it has all three primes so it only agrees with this rather than showing it.
+
+It is worth noting that 0 4 and 0 8 have the same inventory {2, 5} but different colors, one bright and one dark. The same goes for 0 7 and 0 5 7, which share {2, 3} but are bright and open.
+So the color is not set by the inventory alone but by which placement is selected from it. The three primes also give three separate colors rather than variations of one.
+What decides the selection is something we look at later in the chapter.
+
+
+Continuing on this line of powers of 2 we turn to 8@0, voiced simply as 0 2 4 7 11.
+There are 9 placements for 0 2 4 7 11, 4 of which map perfectly to the isomorphic lcm 8 families 8@0, 9@2, 10@4 and 12@7. 
+Of these the smallest in both primes and size is lcm 8:
+
+<Player keys={[0, 2, 4, 7, 11]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 7 11" />
+
+Of further note we can compare with 0 4 7 9 (lcm 9, forcing 0 4 7 to go up? similar to 0 3 8 -> 0 3 5 8), 0 2 7 9 (lcm 18), 0 7 9 (smallest lcm 5 but sounds more like lcm 3?) and 0 3 7 (lcm 10? similar to 0 4 7 8).
+
+-- Unrevised below, see backlog for details --
+
+### Pull
+
+Holding the color bright, the pull depends only on whether the chosen placement's root is sounding:
+
+| | Keys | Chord |
+| :--- | :--- | :--- |
+| Root sounding (4@0) — at rest | 0 4 7 | <Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7" /> |
+| Root virtual (8@0) — pulls | 2 4 7 | <Player keys={[2, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 2 4 7" /> |
+| Root supplied (8@0) — settles | 0 2 4 7 | <Player keys={[0, 2, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 7" /> |
+
+The triad `2 4 7` sits in the same placement `8@0` as `0 4 7` but with its root C silent, so it leans towards that
+missing C while staying bright. Sounding the C settles it without changing the color, so pull and color
+are separate features.
+
+With a dark color:
+
+| | Keys | Chord |
+| :--- | :--- | :--- |
+| Minor third — dark, soft pull | 0 3 | <Player keys={[0, 3]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3" /> |
+| Minor triad — dark and pulling | 0 3 7 | <Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7" /> |
+| Root Ab supplied (−4) — bright, released | −4 0 3 7 | <Player keys={[-4, 0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ -4 0 3 7" /> |
+
+The minor triad `0 3 7` is dark because its root-sounding reading `10@0` carries prime 5, but it pulls
+because a cheaper bright reading `8@8` exists whose root (key 8) is silent. Sounding that absent root Ab
+turns the minor third into Ab's own major third `5/4` and the chord goes bright with the pull released.
+This coupling of a dark color and a pull towards a silent brighter root is the engine behind cadences,
+swing and blues in the next chapter.
+
+### Size
+
+Size carries no color of its own — both chords below are bright despite their different LCMs:
+
+<Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 (lcm 4)" />
+<Player keys={[0, 4, 7, 11, 14]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 11 14 (lcm 8)" />
+
+Growing the pattern does not add a percept; size is go/no-go. Once it passes the hearing ceiling from
+the [good fractions](/docs/theory/good-fractions) chapter the pattern is too long to recognise at all,
+which is why the 6+ note lcms turn tense rather than take on some new color of their own.
+
+## A principle of preference
 Investigating primes can be motivated by the brain favouring not just patterns with small WPL, but patterns with small subpatterns to chunk up.
 Such behaviour would be in line with having WPLs on the larger side, e.g. 15 and 24, as their constituent primes might be the actual biological bottleneck.
 It would also explain why lcm 15 and 20 sound more dissonant than 24, since they carry the relatively large prime 5.

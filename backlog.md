@@ -6,6 +6,7 @@ As a POC we could have a virtual programmable LED keyboard which shows a piano r
 
 * Redo narrative in preference and principles chapters:
  * Start from the harshness problem of lcm 15/20 in listening to lcms and go back to "small wpl is good, perhas small prime is good too? all lcm leq 12 have lcm 8 parse"
+ * How to identify percepts when multiple candidates?
  * note that stacking in tones for lcm 15/20 works no problem while staying inside an 8 (perhaps already here pull and colors starts to appear). Works while inside 24 or 18 as well?
  * go into primes as colors and virtual roots as pull
  * explore mechanisms for deciding placement - bass, perfect fifth, cheap lcm.
