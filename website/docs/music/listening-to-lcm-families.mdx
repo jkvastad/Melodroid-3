@@ -16,13 +16,12 @@ This ties into consonance; a complex subject, depending both on harmonicity, tim
 [see related research on consonance.](/docs/related-research/consonance)
 
 Lacking the means for a statistical study i must instead write of my own experience of listening to HPT related music.
-General statements of how things sound are thus to be understood as my experience of how they sound.
 I will also draw parallels to traditional chords, scales and music which are in a sense empirically validated as sounding good by standing the test of time.
 
 We start with static harmony, where we let a fix set of frequencies play. Then we move on to dynamic harmony, where we change frequencies along with a rhythm.
 
 ## LCM-Bases Scales and Chords
-Let's first listen directly to the lcm families.
+Let's first naively listen to the lcm families as voiced key sets.
 
 ### Static Harmony
 Our good-fraction LCM families mostly correspond to traditional chords and scales:
@@ -46,7 +45,7 @@ LCM 15 and 20 map to no traditional chords and sound a bit tense.
 LCM 24 also sounds a bit tense. Technically it maps to the chord major 13, but that is more of a scale than a chord -
 where chords are meant to function as static blocks, scales are rather sets of keys from which to draw melody and chords.
 
-Perhaps tension from the high lcms is a feature of the high number of notes, although not uniquely as lcm 18 and 20 both have 6 notes but 18 is decidedly more pleasant than 20.
+This tension warrants further investigation, but before diving deeper let's touch on dynamic harmony.
 
 ### Dynamic Harmony
 For dynamic harmony we need chord accompaniment, rhythm and melody.
@@ -56,9 +55,10 @@ Rhythm is discussed in the [related research on rhythm.](/docs/related-research/
 For chords and melody we have several different options.
 The most naive approach is perhaps to simply select an lcm, draw a few notes from it as a static chord, then draw notes from the same lcm to play some melody.
 
-Try it below. Pick an lcm family from the **set** dropdown and **Play** to loop it with a melody drawn from the same family. 
-The **chord** dropdown defaults to three-note triads, switch it to try other types of chords.
-The last two set entries are *Chromatic* for melody from all 12 keys, and *Random Pitch* drawing from continuous, unquantized melody (both draw chords from quantized keys).
+The player below let's you fiddle around with such melody. 
+Pick an lcm family from the "set" dropdown and press "Play" to loop it with a melody drawn from the selected family.
+The "chord" dropdown defaults to three-note triads, switch it to try other types of chords.
+For reference the last two set entries are "Chromatic" for melody from all 12 keys, and "Random Pitch" drawing from continuous, unquantized melody (both draw chords from quantized keys).
 
 <RhythmPatternPlayer
   meter="4"
@@ -82,10 +82,6 @@ The last two set entries are *Chromatic* for melody from all 12 keys, and *Rando
 
 Random triads and tertians sound quite pleasant with lcms 1 to 12 and 18, a bit less so with lcm 24 and least plasant with lcm 20 and 15.
 Notably chromatic and completely random sound quite similar, and more similar to lcm 15 and 20 than the smaller lcms.
-
-This mixed outcome of randomly drawing melody and chords from lcms sets is quite interesting.
-If HPT was a perfect fit to music, should all lcms be pleasant? 
-The fact that lcms 12 and lower sound quite nice warrants some further investigation.
 
 Let's look at some traditional non-lcm scales and chords for comparison and maybe glean some insight into what is going on.
 
@@ -139,7 +135,8 @@ Notably if the chord drawn is 0 3 7 it sounds less good and a bit dissonant.
 
 From this we note that so far all block chords which sound good are contained by even lcm supersets, 
 with problems arising for the largest families (6 or 7 members) and particularly for key sets related to lcm 15 (20 is a subset of 15, harmonic minor is similar to 15).
-Melody and chords however can be drawn from non-lcm sets, notably so far from key sets adjacent to lcm sets.
+Melody and chords can successfully be drawn from non-lcm sets, notably so far from key sets adjacent to lcm sets.
 
-In the next section we will look back at the shape and placements graphs to study the possibility of heuristic preference, 
-where the brain might prefer to parse wave components in a biased way, sometimes producing sour notes.
+## Summary
+In this section we created melody and chords naively by directly playing key sets corresponding to lcm families with mixed results.
+In the next chapter we will look closer at the underlying features of placements and how they relate to percepts and our final perception.

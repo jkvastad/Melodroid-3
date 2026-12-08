@@ -38,20 +38,99 @@ If the brain looks for cheap patterns one could argue that the cheapest key sets
 The most expensive patterns would instead require a virtual (non-sounding) root, prime 5 usage and a large size (i.e. lcm 15).
 
 These features might then map to percepts - mental objects which the brain produces from our senses.
-Comparing sounding to virtual roots I experience a pulling sensation which suggests to me the mechanism behind cadences, swing and blues, and chord progressions.
-Constituent primes on the other hand seem to evoke a certain flavor or color based on the highest prime in the placement:
+Informal testing of the placement features suggest to me a few percepts:
 
-* Prime 5 bound gives the darker/sader minor color 
-* Prime 3 bound gives a sort of open or carefree color
-* Prime 2 bound gives the brighter/relaxed major color.
+* Swing when playing the blue note in a blues scale. 
+The blues scale can be constructed from the composite bebop scale by omitting the constituent lcm 24 roots.
+E.g. blues@7 is made from the union of 24@0 and 24@5 by omitting keys 0 and 5.
+Interestingly the swing sound appears chiefly in three circumstances: 
+  * Holding 7 11 14 and then adding in key 10 gives the swing feel while 10 is held.
+  * The converse, holding 7 10 14 and then adding in key 11, just sounds dissonant.
+  * Holding 4 7 11 and then adding in key 10 gives the swing feel while 10 is held. 
+  Instead adding in key 5 (the other root constituent root) sounds dissonant if recently primed with the swing sound of 10,
+  but sounds coherent if primed instead with 5 9 0 (which does not go dissonant by adding in key 4).
+  * 0 4 7 10 has the same swingy sound, but 5 9 10 12 does not.
+TODO: player showing these effects with curated chord and melody sequences.
+* A bright and dark color, obviously bright in 0 4 7 and obviously dark in 0 3 7. 
+There might also be a third open or anticipating color apparent in e.g. 0 5 7, 0 7 9 and 0 2 7 - however it might just be the bright color along with another percept. 
+I suspect color is related to primes.
+TODO: examples of 0 3 7, 0 4 7, 0 5 7, 0 7 9
+* A restful and restless feel. I suspect this is related to sounding/virtual placement roots (but might be related to primes i.e. perhaps only powers of 2 feel restful). 
+  * 0 4 7 is obviously at rest. 
+  * 0 5 7, 0 7 9 and 0 2 7 do not feel at rest. 
+  * 0 3 7 is harder to place. It has some anxiety in it, which might be restlessness but might be related to the dark color.
+  * 0 4 7 10 is restless
+TODO: example of 0 4 7 with 0 4 7 10 for rest vs restless
+* A feel of finality (cadence) from certain consecutive key sets. I suspect this is related to virtual placement roots.
+  * 0 4 7 -> 5 9 12
+  * 0 4 7 10 -> 5 9 12
+  * 0 5 7 -> 0 4 7, 5 9 12
+  * 0 3 7 -> 0 3 8, 3 7 10 or 7 11 14
+TODO: all combinations of the above as chord sequences
 
-LCM size surprisingly does not seem to produce any percept - 
-perhaps it is simply a go/no go kind of feature, where if the pattern becomes too big there simply no longer is any percept at all.
+Below are players for each of the TODOs above, grouped by percept. The swing player holds a chord and brings
+the melody note in over it — pick the chord and the added note from the two dropdowns (piano). The cadence
+examples play origin → target and default to a sine voice; switch either to Piano for the clearest effect.
 
-To investigate such percepts we need to isolate them.
+**Swing** — hold a chord and bring a key in over it. Pick the chord (7 11 14 / 7 10 14 / 4 7 11 / 5 9 0) and the added note from the dropdowns; the blue note 10 is highlighted. To hear the priming contrast, play `5 9 0 / add 4` first, then `4 7 11 / add 5`:
 
-### Color
-Isolating a feature-to-percept relationship is not trivial since e.g. looking at the simplest good fraction interval of 0 7 we have 38 possible placements:
+<RhythmPatternPlayer
+  meter="4"
+  subdivisions="4"
+  bpm={90}
+  chord
+  instrument="piano"
+  markKeys={[10]}
+  presets={[
+    {label: '7 11 14', keys: [7, 11, 14], melodies: [
+      {label: 'add 10 (swing)', keys: [7, 10, 11, 14], sequence: [null,11,11,11,10,11,7,10,'-',11,14,10,'-',10,9,7]},
+    ]},
+    {label: '7 10 14', keys: [7, 10, 14], melodies: [
+      {label: 'add 11 (dissonant)', keys: [7, 10, 11, 14], sequence: [null,null,null,null,null,null,null,null, 11,'-','-','-','-','-','-','-']},
+    ]},
+    {label: '4 7 11', keys: [4, 7, 11], melodies: [
+      {label: 'add 10 (swing)', keys: [4, 7, 10, 11], sequence: [null,null,null,null,null,null,null,null, 10,'-','-','-','-','-','-','-']},
+      {label: 'add 10 then 5 (5 sours)', keys: [4, 5, 7, 10, 11], sequence: [null,null,null,null, 10,'-','-','-', null,null,null,null, 5,'-','-','-']},
+      {label: 'add 5 (coherent if primed by 5 9 0)', keys: [4, 5, 7, 11], sequence: [null,null,null,null,null,null,null,null, 5,'-','-','-','-','-','-','-']},
+    ]},
+    {label: '5 9 0', keys: [5, 9, 0], melodies: [
+      {label: 'add 4 (stays coherent)', keys: [0, 4, 5, 9], sequence: [null,null,null,null,null,null,null,null, 4,'-','-','-','-','-','-','-']},
+    ]},
+  ]}
+/>
+
+As blocks, 0 4 7 10 swings but 5 9 10 12 does not:
+
+<Player keys={[0, 4, 7, 10]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 10 (swings)" />
+<Player keys={[5, 9, 10, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 5 9 10 12 (no swing)" />
+
+**Color** — bright 0 4 7, dark 0 3 7, and the open/anticipating 0 5 7 and 0 7 9:
+
+<Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7" />
+<Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7" />
+<Player keys={[0, 5, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 5 7" />
+<Player keys={[0, 7, 9]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 7 9" />
+
+**Rest vs restless** — 0 4 7 sits at rest, adding key 10 makes it restless:
+
+<Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 (rest)" />
+<Player keys={[0, 4, 7, 10]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 10 (restless)" />
+
+**Cadence / finality** — each arrow played as origin → target:
+
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 4 7 → 5 9 12" chords={[{keys: [0, 4, 7], beat: 0, beats: 4}, {keys: [5, 9, 12], beat: 4, beats: 4}]} />
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 4 7 10 → 5 9 12" chords={[{keys: [0, 4, 7, 10], beat: 0, beats: 4}, {keys: [5, 9, 12], beat: 4, beats: 4}]} />
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 5 7 → 0 4 7" chords={[{keys: [0, 5, 7], beat: 0, beats: 4}, {keys: [0, 4, 7], beat: 4, beats: 4}]} />
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 5 7 → 5 9 12" chords={[{keys: [0, 5, 7], beat: 0, beats: 4}, {keys: [5, 9, 12], beat: 4, beats: 4}]} />
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 3 7 → 0 3 8" chords={[{keys: [0, 3, 7], beat: 0, beats: 4}, {keys: [0, 3, 8], beat: 4, beats: 4}]} />
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 3 7 → 3 7 10" chords={[{keys: [0, 3, 7], beat: 0, beats: 4}, {keys: [3, 7, 10], beat: 4, beats: 4}]} />
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 3 7 → 7 11 14" chords={[{keys: [0, 3, 7], beat: 0, beats: 4}, {keys: [7, 11, 14], beat: 4, beats: 4}]} />
+
+To investigate such percepts more rigorously we need to define a perception model, stating the assumptions and mechanisms between features and percepts.
+
+### Feature-to-percept relationships
+Modelling feature-to-percept relationships is not trivial.
+For example the smallest prime good fraction interval of 0 7 (3/2) has 38 possible placements (its placement inventory):
 
 | LCM \ root | 0 | 2 | 3 | 4 | 5 | 7 | 8 | 9 | 10 | 11 |
 | :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -73,21 +152,83 @@ Listening to the interval, what exactly is it we perceive?
 
 <Player keys={[0, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 7" />
 
-Personally i would describe it as a bright settled sound.
+Personally I would describe it as a bright settled sound, with bright as a percept of color and settled as a percept of motion.
+As noted earlier, this makes me suspect there are features in a placement mapping to these two percepts, possibly prime constituents and virtual/sounding root.
 
-We could be hearing 2@0 - the smallest LCM with the smallest prime with a sounding root.
+Defining in detail how this mapping is made produces a perception model which takes physical features to percepts.
+There are many possibilities for perception models:
+The brain could look at any number of placements features from any number of placements in any number of ways from a key sets placement inventory.
+
+Some primary ideas for feature to percepts are:
+* Sounding versus virtual placement roots
+* Cheap prime preference (powers of 2 is cheapest -> 8@x highly preferred)
+* Tight covers (placements with least extra keys beyond sounding keys)
+* ASA style subset focus (i.e. swing might be due to focus on a subset within a key set, temporarily matching a placement against a background as in cocktail party problem)
+* Maximum prime in a placement
+* Selecting placement(s) from the key set inventory
+* LCM size
+* Relative root position height (bass vs. treble)
+* Priming and key set to rhythmic pulse mapping 
+(percept time scale might be discrete and bound to the smallest musical pulse, basically time-stepping features and percepts, 
+where priming is context from the previous pulse or perhaps even current larger structure such as meter)
+
+-- Unrevised below, see backlog for details --
+
+To pinpoint a feature-to-percept relationship we could listen to various key sets which produce the same (or at least similar) perceptions.
+If the key sets have a single shared placement feature then this implies the related placements with this common feature are being selected.
+
+Such a method requires constructing a set of key sets which produce sufficiently similar perceptions and collectively differ in all but one feature:
+* The best case scenario is a pair of perceptually like key sets with only one equal feature.
+* The next best case is a pair of perceptually like key sets with only two equal features. 
+In this case we might be able to add in a third perceptually like key set which excludes one of the possibilities.
+
+Any key set used to map placement feature to percept must be a subset of at least on placement.
+As we saw in the placements chapter, this implies having either lcm 15 or 24 as superset (or both).
+Since both of those sets contain the prime 3, the above method can never isolate prime 3
+
+
+
+There are many ways to approach a mapping of features to percepts and I will outline a procedure with simplicity as the guiding principle.
+Our first assumptions will be:
+
+1. From the available set of possible placements, the brain selects one.
+2. For the selection process, the brain picks a placement with a sounding root.
+
+The selected placement is then parsed and its features produce percepts.
+
+With these assumptions we need then disentangle in more detail how a placement is selected and which features map to which percepts.
+For instance with key set 0 7 we could be hearing 2@0 - the smallest LCM with the smallest prime with a sounding root.
 A contender is 3@7 which also maps the keys perfectly but has a larger lcm, prime and higher root position.
+
+How do we figure out which placement is selected?
+
+One approach is to listen to various key sets which produce the same (or at least similar) perceptions.
+If the key sets have a single shared placement feature then this implies the related placements with this common feature are being selected.
+
+The table below isolates color this way. 
+Within every row the two key sets share their color percept, but their placements differ in both root position and LCM size. 
+Prime constituents is then the only feature they have left in common. 
+Each color is also paired against each of the other two primes in turn — bright (2) against 3 and 5, open (3) against 2 and 5, dark (5) against 2 and 3 —
+so the shared prime is forced to be the carrier rather than a coincidence of a single pair.
+
+| Color (prime) | Example A | Example B |
+| :--- | :--- | :--- |
+| **bright** (2) | <Player keys={[0, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 7" /> → 2@0 (**2**), 3@7 (3) | <Player keys={[0, 4]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4" /> → 4@0 (**2**), 5@4 (5) |
+| **open** (3) | <Player keys={[0, 9]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 9" /> → 3@0 (**3**), 5@9 (5) | <Player keys={[0, 5]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 5" /> → 3@0 (**3**), 2@5 (2) |
+| **dark** (5) | <Player keys={[0, 3]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3" /> → 5@0 (**5**), 3@3 (3) | <Player keys={[0, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 8" /> → 5@0 (**5**), 4@8 (2) |
 
 For comparison we can listen to 0 4 7 with its 23 possible placements:
 
 <Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7" />
 
 It sounds quite similar to 0 7 with candidate percepts 2@0 and 3@7.
-The keys 0 4 7 perfectly map to both 3@7 or 4@0 - so which one is it we perceive? 
+The keys 0 4 7 perfectly map to 3@7, 4@0 and 5@4. 
+Since the perception of 0 4 7 is similar to 0 7 we expect the underlying features to be similar, ruling out 5@4 which is not shared with 0 7.
+This leaves 4@0 (2@0) versus 3@7: 
 
-* If prime size decides perception we would hear 2@0 and 4@0
-* If root position decides perception we would hear 2@0 and 4@0, or 3@7
-* If LCM size decides perception we would hear 2@0 and 3@7 - 
+* If prime size selects placement we would hear 2@0 and 4@0
+* If root position selects placement we would hear 2@0 and 4@0, or 3@7
+* If LCM size selects placement we would hear 2@0 and 3@7 - 
  an incongruity with having different colors per prime since 0 7 and 0 4 7 sound quite alike compared to, say, a minor chord.
 
 Of course there might be some sort of context-dependent interaction between the placement features ultimately deciding perception, 
@@ -161,7 +302,6 @@ Of these the smallest in both primes and size is lcm 8:
 
 Of further note we can compare with 0 4 7 9 (lcm 9, forcing 0 4 7 to go up? similar to 0 3 8 -> 0 3 5 8), 0 2 7 9 (lcm 18), 0 7 9 (smallest lcm 5 but sounds more like lcm 3?) and 0 3 7 (lcm 10? similar to 0 4 7 8).
 
--- Unrevised below, see backlog for details --
 
 ### Pull
 

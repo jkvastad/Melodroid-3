@@ -4,10 +4,10 @@
 * chord-melody could perhaps be used with a programmable LED keyboard to show which scales are available from pressed keys. 
 As a POC we could have a virtual programmable LED keyboard which shows a piano roll on the screen, reads midi input and lights up keys, so the player can watch the screen while playing if there is no physical LED keyboard.
 
+* check Cm -> Ebm -> Bb progression mechanics.
+
 * Redo narrative in preference and principles chapters:
- * Start from the harshness problem of lcm 15/20 in listening to lcms and go back to "small wpl is good, perhas small prime is good too? all lcm leq 12 have lcm 8 parse"
- * How to identify percepts when multiple candidates?
- * note that stacking in tones for lcm 15/20 works no problem while staying inside an 8 (perhaps already here pull and colors starts to appear). Works while inside 24 or 18 as well?
+ * Start from the harshness problem of lcm 15/20 in naive listening to lcms. Formulate percepts and features and how to pinpoint what features we are perceiving
  * go into primes as colors and virtual roots as pull
  * explore mechanisms for deciding placement - bass, perfect fifth, cheap lcm.
  * this then leads into progression principles - on one hand frequency invariance, on the other there might also be invariance of placement root and primes
