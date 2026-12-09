@@ -135,17 +135,33 @@ To investigate such percepts more rigorously we need to define a perception mode
 
 Since it boils down to fitting test data in the form of key sets to percepts, we can investigate how many candidate key sets there are.
 Since inversions do not much alter the perception of a key set (as opposed to say, the difference in percept between 0 3 7, 0 4 7 and 0 4 7 10),
-we can start by enumerating all binary key set necklaces with a common root (see chords command):
+we can start by enumerating all binary key set necklaces with a common root (see chords command).
 
-| Notes | Unique chords |
-| :-- | :-: |
-| 2 (dyads) | 6 |
-| 3 (triads) | 19 |
-| 4 (tetrads) | 43 |
+| Notes | Unique chords | With a placement |
+| :-- | :-: | :-: |
+| 2 (dyads) | 6 | 6 |
+| 3 (triads) | 19 | 19 |
+| 4 (tetrads) | 43 | 34 |
 
-(The full 1–12 note range is `1, 6, 19, 43, 66, 80, 66, 43, 19, 6, 1, 1` — symmetric about the hexad.)
+(The full 1–12 note range of unique chords is `1, 6, 19, 43, 66, 80, 66, 43, 19, 6, 1, 1` — symmetric about the hexad.)
+
+Furthermore, since percepts are read off placements, the key sets that actually matter are those with a non-empty [placement](/docs/music/placements) inventory — 
+some good-fraction LCM family (wave pattern length ≤ 24) that contains them (noted in table).
 
 So of the enormous number of ways to place notes on a keyboard, a percept model only has a few dozen distinct triad and tetrad shapes to explain.
+
+Notably every dyad and every triad has a placement — the good-fraction vocabulary covers all 2- and 3-note shapes, down to the minor second `0 1` and the tritone `0 6`.
+The filter only bites at tetrads, where 9 of the 43 have no covering family at all:
+
+`0 1 2 3`, `0 1 2 6`, `0 1 6 7`, `0 2 3 4`, `0 2 3 6`, `0 2 6 8`, `0 3 6 7`, `0 3 6 9`, `0 4 5 6`
+
+Each of these packs a semitone cluster or a stacked tritone — the maximally dissonant shapes, with the diminished seventh `0 3 6 9` among them.
+Note that the augmented triad `0 4 8` is *not* in this list, despite being symmetrical like 0 3 6 9: 
+as a triad it is still covered (by lcm 15 / 20, e.g. `20@0` or `15@3`), so of the two usual suspects only the diminished seventh actually falls outside the placements.
+
+(Reproduce with `melodroid table chords --ktet 12 --min-notes 2 --max-notes 4 --lcm-only`.)
+
+Since semitone clusters generally sound dissonant in block chords we could restrict our attention further to sets without semitones:
 
 
 ### Feature-to-percept relationships
