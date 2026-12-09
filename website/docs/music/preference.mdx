@@ -137,11 +137,11 @@ Since it boils down to fitting test data in the form of key sets to percepts, we
 Since inversions do not much alter the perception of a key set (as opposed to say, the difference in percept between 0 3 7, 0 4 7 and 0 4 7 10),
 we can start by enumerating all binary key set necklaces with a common root (see chords command).
 
-| Notes | Unique chords | With a placement |
-| :-- | :-: | :-: |
-| 2 (dyads) | 6 | 6 |
-| 3 (triads) | 19 | 19 |
-| 4 (tetrads) | 43 | 34 |
+| Notes | Unique chords | With a placement | & semitone-free |
+| :-- | :-: | :-: | :-: |
+| 2 (dyads) | 6 | 6 | 5 |
+| 3 (triads) | 19 | 19 | 10 |
+| 4 (tetrads) | 43 | 34 | 8 |
 
 (The full 1–12 note range of unique chords is `1, 6, 19, 43, 66, 80, 66, 43, 19, 6, 1, 1` — symmetric about the hexad.)
 
@@ -161,8 +161,44 @@ as a triad it is still covered (by lcm 15 / 20, e.g. `20@0` or `15@3`), so of th
 
 (Reproduce with `melodroid table chords --ktet 12 --min-notes 2 --max-notes 4 --lcm-only`.)
 
-Since semitone clusters generally sound dissonant in block chords we could restrict our attention further to sets without semitones:
+Since semitone clusters generally sound dissonant in block chords we could restrict our attention further to sets without semitones.
+Dropping every key set with two notes a semitone apart leaves just 5 dyads, 10 triads and 8 tetrads.
 
+That leaves 23 semitone-free placeable key sets — the consonant building blocks the percepts above are drawn from. Each is auditionable below.
+
+Dyads:
+
+<Player keys={[0, 2]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2" />
+<Player keys={[0, 3]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3" />
+<Player keys={[0, 4]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4" />
+<Player keys={[0, 5]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 5" />
+<Player keys={[0, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 6" />
+
+Triads:
+
+<Player keys={[0, 2, 4]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4" />
+<Player keys={[0, 2, 5]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 5" />
+<Player keys={[0, 2, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 6" />
+<Player keys={[0, 2, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 7" />
+<Player keys={[0, 3, 5]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 5" />
+<Player keys={[0, 3, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 6" />
+<Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7" />
+<Player keys={[0, 4, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 6" />
+<Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7" />
+<Player keys={[0, 4, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 8" />
+
+Tetrads:
+
+<Player keys={[0, 2, 4, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 6" />
+<Player keys={[0, 2, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 7" />
+<Player keys={[0, 2, 4, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 8" />
+<Player keys={[0, 2, 5, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 5 7" />
+<Player keys={[0, 2, 5, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 5 8" />
+<Player keys={[0, 3, 5, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 5 7" />
+<Player keys={[0, 3, 5, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 5 8" />
+<Player keys={[0, 3, 6, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 6 8" />
+
+(Reproduce the list with `melodroid table chords --ktet 12 --min-notes 2 --max-notes 4 --no-minor-seconds --lcm-only`.)
 
 ### Feature-to-percept relationships
 Modelling feature-to-percept relationships is not trivial.
