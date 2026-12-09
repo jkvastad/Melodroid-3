@@ -133,6 +133,21 @@ As blocks, 0 4 7 10 swings (notice the pulling feel) but 5 9 10 12 does not:
 
 To investigate such percepts more rigorously we need to define a perception model, stating the assumptions and mechanisms between features and percepts.
 
+Since it boils down to fitting test data in the form of key sets to percepts, we can investigate how many candidate key sets there are.
+Since inversions do not much alter the perception of a key set (as opposed to say, the difference in percept between 0 3 7, 0 4 7 and 0 4 7 10),
+we can start by enumerating all binary key set necklaces with a common root (see chords command):
+
+| Notes | Unique chords |
+| :-- | :-: |
+| 2 (dyads) | 6 |
+| 3 (triads) | 19 |
+| 4 (tetrads) | 43 |
+
+(The full 1–12 note range is `1, 6, 19, 43, 66, 80, 66, 43, 19, 6, 1, 1` — symmetric about the hexad.)
+
+So of the enormous number of ways to place notes on a keyboard, a percept model only has a few dozen distinct triad and tetrad shapes to explain.
+
+
 ### Feature-to-percept relationships
 Modelling feature-to-percept relationships is not trivial.
 For example the smallest prime good fraction interval of 0 7 (3/2) has 38 possible placements (its placement inventory):
