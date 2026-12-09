@@ -15,8 +15,8 @@ As a POC we could have a virtual programmable LED keyboard which shows a piano r
  * lastly onto implementations with chord melody and tiling of songs for finding placement patterns
 
 * Rhythmpatternplayer, allow negative numbers in chord script props
-
 * is defaultInstrument="piano" for InstrumentToggle really the best way? Why not e.g. InstrumentToggle="piano"? How do other props do it (there is value in being coherent)?
+* Sequence player, allow defaultInstrument
 
 * dig into composite scales:
 * what exactly is ambiguity? moste key sets have several full matches. 

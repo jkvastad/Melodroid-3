@@ -99,10 +99,10 @@ examples play origin → target and default to a sine voice; switch either to Pi
   ]}
 />
 
-As blocks, 0 4 7 10 swings but 5 9 10 12 does not:
+As blocks, 0 4 7 10 swings (notice the pulling feel) but 5 9 10 12 does not:
 
-<Player keys={[0, 4, 7, 10]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 10 (swings)" />
-<Player keys={[5, 9, 10, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 5 9 10 12 (no swing)" />
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 4 7 → 0 4 7 10" chords={[{keys: [0, 4, 7], beat: 0, beats: 4}, {keys: [0, 4, 7, 10], beat: 4, beats: 4}]} />
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 5 9 12 → 5 9 10 12" chords={[{keys: [5, 9, 12], beat: 0, beats: 4}, {keys: [5, 9, 10, 12], beat: 4, beats: 4}]} />
 
 **Color** — bright 0 4 7, dark 0 3 7, and the open/anticipating 0 5 7 and 0 7 9:
 
@@ -115,6 +115,8 @@ As blocks, 0 4 7 10 swings but 5 9 10 12 does not:
 
 <Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 (rest)" />
 <Player keys={[0, 4, 7, 10]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 10 (restless)" />
+
+0 5 7 also feel
 
 **Cadence / finality** — each arrow played as origin → target:
 
