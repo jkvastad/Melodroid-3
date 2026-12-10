@@ -66,7 +66,7 @@ Listening to the interval, what exactly is it we perceive?
 To better understand this we can compare the features and perception of 0 7 with other key sets.
 For 12-TET there are 4095 key sets, but we need not necessarily go through the herculean task of comparing all of these.
 
-For instance, these can be seen as 351 binary necklaces. 
+For instance, these can be seen as 351 binary necklaces (Sorting by number of keys in each necklace gives the count `1, 6, 19, 43, 66, 80, 66, 43, 19, 6, 1, 1`).
 Inversions, which are key sets drawn from the same necklace, sound quite similar compared to the difference between necklaces e.g. 0 3 7, 0 4 7 and 0 4 7 10:
 
 0 3 7 and its inversions:
@@ -125,7 +125,105 @@ Notice the difference in the 0 4 and 0 8 interval:
 This tells us that while we can reduce the 4095 key sets to 351 necklaces, there are time dependent perceptions which the perception model need to account for.
 
 With this in mind we can proceed with the 351 necklaces. This is still a rather large number of key sets.
-We can reduce it further by only 
+Since the premise is that perception is based on placements, we can reduce it further by only allowing necklaces with a non empty placement inventory.
+Such necklaces might be interesting in their own right: 
+the perception of no possible placement might itself be an important perception, and indeed the key set 0 3 6 9 (dim7) is very useful but lacks a placement inventory, something which we must address.
+
+For now however removing all placement-less necklaces lands us with just 103 of the 351 necklaces — 248 have no placement at all.
+This is becoming more manageable but still rather large. 
+Several of the remaining key sets have semitone clusters which mostly sound dissonant, making judgements of perception difficult.
+Removing every necklace that contains a semitone leaves a set of just 26 necklaces:
+
+| Notes | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| All necklaces | 1 | 6 | 19 | 43 | 66 | 80 | 66 | 43 | 19 | 6 | 1 | 1 | 351 |
+| With a placement | 1 | 6 | 19 | 34 | 29 | 12 | 2 | 0 | 0 | 0 | 0 | 0 | 103 |
+| No semitone | 1 | 5 | 10 | 8 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 26 |
+
+The semitone free necklaces are:
+
+* **2 notes (5):** `0 2` · `0 3` · `0 4` · `0 5` · `0 6`
+* **3 notes (10):** `0 2 4` · `0 2 5` · `0 2 6` · `0 2 7` · `0 3 5` · `0 3 6` · `0 3 7` · `0 4 6` · `0 4 7` · `0 4 8`
+* **4 notes (8):** `0 2 4 6` · `0 2 4 7` · `0 2 4 8` · `0 2 5 7` · `0 2 5 8` · `0 3 5 7` · `0 3 5 8` · `0 3 6 8`
+* **5 notes (2):** `0 2 4 6 9` · `0 2 4 7 9`
+
+Dyads:
+
+<Player keys={[0, 2]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2" />
+<Player keys={[0, 3]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3" />
+<Player keys={[0, 4]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4" />
+<Player keys={[0, 5]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 5" />
+<Player keys={[0, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 6" />
+
+Triads:
+
+<Player keys={[0, 2, 4]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4" />
+<Player keys={[0, 2, 5]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 5" />
+<Player keys={[0, 2, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 6" />
+<Player keys={[0, 2, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 7" />
+<Player keys={[0, 3, 5]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 5" />
+<Player keys={[0, 3, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 6" />
+<Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7" />
+<Player keys={[0, 4, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 6" />
+<Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7" />
+<Player keys={[0, 4, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 8" />
+
+Tetrads:
+
+<Player keys={[0, 2, 4, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 6" />
+<Player keys={[0, 2, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 7" />
+<Player keys={[0, 2, 4, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 8" />
+<Player keys={[0, 2, 5, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 5 7" />
+<Player keys={[0, 2, 5, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 5 8" />
+<Player keys={[0, 3, 5, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 5 7" />
+<Player keys={[0, 3, 5, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 5 8" />
+<Player keys={[0, 3, 6, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 6 8" />
+
+Pentads:
+
+<Player keys={[0, 2, 4, 6, 9]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 6 9" />
+<Player keys={[0, 2, 4, 7, 9]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 7 9" />
+
+(Reproduce the list with `melodroid table chords --ktet 12 --min-notes 2 --max-notes 5 --no-minor-seconds --lcm-only`.)
+
+These then can be grouped into a first sorting of percepts. For the dyads i would suggest:
+
+A: 0 2 and 0 5
+B: 0 3
+C: 0 4
+D: 0 6
+
+0 2, 0 5 and 0 4 all have a sort of bright color to them, with a bit more anticipation or unrest in 0 2 and 0 5 while 0 4 is more at rest.
+0 3 has a darker sad color and 0 6 while also dark is more anxious or stressful.
+
+For the Triads we have:
+A: 0 2 5, 0 2 7
+B: 0 3 5, 0 3 7
+C: 0 2 4, 0 4 7
+D: 0 2 6, 0 3 6, 0 4 6
+E: 0 4 8
+
+0 2 4 is similar to 0 4. 0 4 7 as well, bright and at rest.
+0 2 5, 0 2 7 similar to 0 5.
+0 2 6 less dissonant than 0 6 - more like 0 2 and produces a nice cadence with 7 11 14 (as if the 0 2 6 is parsed as 24@7)
+0 3 5 has that dark color from 0 3. 0 3 6 quite similar to 0 6. 0 3 7 dark like 0 3 5 but more restless or eager. 0 4 6 like 0 6 but more confused and dissonant.
+0 4 8 brings a new quality, a bit dreamy, confused or hesitant.
+
+For the tetrads we have:
+A: 0 2 5 7
+B: 0 2 5 8, 0 3 5 7 
+C: 0 2 4 7, 0 3 5 8, 0 3 6 8
+D: 0 2 4 6
+E: 0 2 4 8
+
+0 2 4 6 is quite similar to 0 2 6.
+0 2 4 7 is quite similar to 0 4 7.
+0 2 4 8 is simillar to 0 4 8.
+0 2 5 7 is like 0 2 and 0 5.
+0 2 5 8 is like a richer more restless 0 3 7.
+0 3 5 7 is like 0 3 7 with a richer sound.
+0 3 5 8 is like 0 4 7 with a richer sound. 
+0 3 6 8 is like 0 4 7 but restless. 
 
 
 TODO: note how :
