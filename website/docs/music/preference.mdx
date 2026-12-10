@@ -21,9 +21,7 @@ This raises some questions:
 * Why is the lcm 24 heptad more consonant than the lcm 15 heptad?
 * Why do blues and harmonic minor produce coherent melodies without being proper lcm sets?
 
-Looking back at [the placement structure](/docs/music/placements) we see that for any given note, there are plenty of possibilities for which placement it belongs to.
-The same goes for sets of frequencies - there are often multiple full matches for a given set.
-Faced with such a multitude of ambiguous interpretations of frequencies, the brain might employ heuristic preference to reduce competing possibilities.
+To answer these we go into detail regarding the relationships between physical features of sound and perception.
 
 ## Percepts of harmony
 
@@ -33,6 +31,110 @@ The main features of a placement are:
 * Root position
 * LCM size
 * LCM constituent primes
+
+Additional features affecting perception include:
+
+* Organising music into discrete pulses (see rhythm chapter)
+* Auditory Scene Analysis, in essence the cocktail party problem but for placement features.
+
+Our task then is to create a model of perception which takes into account these features and maps them to perception.
+This perception model then can be used to further understanding of composition.
+
+Let's start out by looking at key sets and their placement inventories - the set of placements (full matches) for a given key set.
+For the simple dyad 0 7 we have 38 placements:
+
+| LCM \ root | 0 | 2 | 3 | 4 | 5 | 7 | 8 | 9 | 10 | 11 |
+| :-- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| 2  | 2  |    |    |    |    |    |    |    |    |    |
+| 3  |    |    |    |    |    | 3  |    |    |    |    |
+| 4  | 4  |    |    |    |    |    |    |    |    |    |
+| 5  |    |    |    | 5  |    |    |    | 5  |    |    |
+| 6  | 6  |    |    |    |    | 6  |    |    |    |    |
+| 8  | 8  |    |    |    | 8  |    | 8  |    |    |    |
+| 9  |    | 9  |    |    |    | 9  |    |    | 9  |    |
+| 10 | 10 |    |    | 10 |    |    |    | 10 |    |    |
+| 12 | 12 |    | 12 |    |    | 12 |    |    |    |    |
+| 15 |    | 15 |    | 15 |    | 15 |    | 15 |    | 15 |
+| 18 | 18 | 18 |    |    | 18 | 18 |    |    | 18 |    |
+| 20 | 20 |    |    | 20 |    |    |    | 20 |    |    |
+| 24 | 24 |    | 24 |    | 24 | 24 | 24 |    | 24 |    |
+
+
+<Player keys={[0, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 7" />
+
+Listening to the interval, what exactly is it we perceive?
+To better understand this we can compare the features and perception of 0 7 with other key sets.
+For 12-TET there are 4095 key sets, but we need not necessarily go through the herculean task of comparing all of these.
+
+For instance, these can be seen as 351 binary necklaces. 
+Inversions, which are key sets drawn from the same necklace, sound quite similar compared to the difference between necklaces e.g. 0 3 7, 0 4 7 and 0 4 7 10:
+
+0 3 7 and its inversions:
+
+<Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7" />
+<Player keys={[3, 7, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 3 7 12" />
+<Player keys={[7, 12, 15]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 7 12 15" />
+
+0 4 7 and its inversions:
+
+<Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7" />
+<Player keys={[4, 7, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 4 7 12" />
+<Player keys={[7, 12, 16]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 7 12 16" />
+
+0 4 7 10 and its inversions:
+
+<Player keys={[0, 4, 7, 10]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 10" />
+<Player keys={[4, 7, 10, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 4 7 10 12" />
+<Player keys={[7, 10, 12, 16]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 7 10 12 16" />
+<Player keys={[10, 12, 16, 19]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 10 12 16 19" />
+
+Similarly for dyads:
+
+<Player keys={[0, 1]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 1" />
+<Player keys={[1, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 1 12" />
+
+<Player keys={[0, 2]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2" />
+<Player keys={[2, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 2 12" />
+
+<Player keys={[0, 3]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3" />
+<Player keys={[3, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 3 12" />
+
+<Player keys={[0, 4]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4" />
+<Player keys={[4, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 4 12" />
+
+<Player keys={[0, 5]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 5" />
+<Player keys={[5, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 5 12" />
+
+<Player keys={[0, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 6" />
+<Player keys={[6, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 6 12" />
+
+Interestingly, playing series of transposed necklaces alters the perception of the latter necklace.
+This could be an interaction with time in music, where the first necklace has established a context via its placement inventory from which the latter is perceived:
+
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 4 → 4 12" chords={[{keys: [0, 4], beat: 0, beats: 4}, {keys: [4, 12], beat: 4, beats: 4}]} />
+
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 4 → 0 8" chords={[{keys: [0, 4], beat: 0, beats: 4}, {keys: [0, 8], beat: 4, beats: 4}]} />
+
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 4 → 4 8" chords={[{keys: [0, 4], beat: 0, beats: 4}, {keys: [4, 8], beat: 4, beats: 4}]} />
+
+Notice the difference in the 0 4 and 0 8 interval: 
+* In the first example 0 8 is played as 4 12, the inversion of 0 4, and sounds quite smilar to 0 4.
+* In the second example 0 8 is played as is after 0 4 but now has a much darker color reminiscent of 0 3.
+* In the last example 0 4 itself is played transposed to 4 8 and the bright 0 4 suddenly shifts to the darker color of 0 8 from the previous example.
+
+This tells us that while we can reduce the 4095 key sets to 351 necklaces, there are time dependent perceptions which the perception model need to account for.
+
+With this in mind we can proceed with the 351 necklaces. This is still a rather large number of key sets.
+We can reduce it further by only 
+
+
+TODO: note how :
+
+* reduce total key set via necklaces, then placements, then minor seconds (dissonant except major seventh). Add 0 3 6 9 back in and also major seventh (technically a minor second but can be parsed as 15/8)
+* note how i.e. 0 6 is dissonant but 4 10 in 0 4 7 10 is less so, note how we can focus on the tritone interval within the larger chord, hinting at ASA. 
+This then can interact with e.g. a minor second 0 1 which might still sound dissonant as its inversion 1 12 but in the context of e.g. 8@1 it can sound consonant.
+
+-- Unrevised below, see backlog for details --
 
 If the brain looks for cheap patterns one could argue that the cheapest key sets use only prime 2, have small lcm sizes and a sounding root.
 The most expensive patterns would instead require a virtual (non-sounding) root, prime 5 usage and a large size (i.e. lcm 15).
@@ -241,6 +343,8 @@ E: 0 2 4 8
 
 Perhaps dissonance is failure to parse? I.e. 0 6 and 0 2 6 seem to become less dissonant in a 24@7 context, noticeable if focusing on the 0 6 part in 0 2 6.
 
+Possibly interesting experiment - playing 0 4 then 0 8 makes 0 8 have dark color
+
 ### Feature-to-percept relationships
 Modelling feature-to-percept relationships is not trivial.
 For example the smallest prime good fraction interval of 0 7 (3/2) has 38 possible placements (its placement inventory):
@@ -284,8 +388,6 @@ Some primary ideas for feature to percepts are:
 * Priming and key set to rhythmic pulse mapping 
 (percept time scale might be discrete and bound to the smallest musical pulse, basically time-stepping features and percepts, 
 where priming is context from the previous pulse or perhaps even current larger structure such as meter)
-
--- Unrevised below, see backlog for details --
 
 To pinpoint a feature-to-percept relationship we could listen to various key sets which produce the same (or at least similar) perceptions.
 If the key sets have a single shared placement feature then this implies the related placements with this common feature are being selected.
