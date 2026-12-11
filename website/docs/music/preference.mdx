@@ -147,6 +147,13 @@ The semitone free necklaces are:
 * **4 notes (8):** `0 2 4 6` · `0 2 4 7` · `0 2 4 8` · `0 2 5 7` · `0 2 5 8` · `0 3 5 7` · `0 3 5 8` · `0 3 6 8`
 * **5 notes (2):** `0 2 4 6 9` · `0 2 4 7 9`
 
+At this point it would be ideal for different people to listen to these necklaces and find common categories among the perceptions.
+Lacking such means i will simply go through the motions and give my personal experience of the percepts and how they might relate to the placement, time, and ASA features.
+
+Tonic:
+
+<Player keys={[0]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0" />
+
 Dyads:
 
 <Player keys={[0, 2]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2" />
@@ -184,53 +191,103 @@ Pentads:
 <Player keys={[0, 2, 4, 6, 9]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 6 9" />
 <Player keys={[0, 2, 4, 7, 9]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 7 9" />
 
-(Reproduce the list with `melodroid table chords --ktet 12 --min-notes 2 --max-notes 5 --no-minor-seconds --lcm-only`.)
+(Reproduce the list from CLI with `melodroid table chords --ktet 12 --min-notes 2 --max-notes 5 --no-minor-seconds --lcm-only`.)
 
-These then can be grouped into a first sorting of percepts. For the dyads i would suggest:
+These then can be grouped into a first sorting of percepts. 
+The tonic starts of with a neutral sound:
 
-A: 0 2 and 0 5
-B: 0 3
-C: 0 4
-D: 0 6
+Neutral: 0
 
-0 2, 0 5 and 0 4 all have a sort of bright color to them, with a bit more anticipation or unrest in 0 2 and 0 5 while 0 4 is more at rest.
-0 3 has a darker sad color and 0 6 while also dark is more anxious or stressful.
+The dyads I group as so:
 
-For the Triads we have:
-A: 0 2 5, 0 2 7
-B: 0 3 5, 0 3 7
-C: 0 2 4, 0 4 7
-D: 0 2 6, 0 3 6, 0 4 6
-E: 0 4 8
+* Eager: 0 2 and 0 5
+  * A bright color with some anticipation.
+* Sad: 0 3
+* Happy: 0 4
+  * Similar to 0 2 and 0 5 but more at rest.
+* Stressed: 0 6
 
-0 2 4 is similar to 0 4. 0 4 7 as well, bright and at rest.
-0 2 5, 0 2 7 similar to 0 5.
-0 2 6 less dissonant than 0 6 - more like 0 2 and produces a nice cadence with 7 11 14 (as if the 0 2 6 is parsed as 24@7)
-0 3 5 has that dark color from 0 3. 0 3 6 quite similar to 0 6. 0 3 7 dark like 0 3 5 but more restless or eager. 0 4 6 like 0 6 but more confused and dissonant.
-0 4 8 brings a new quality, a bit dreamy, confused or hesitant.
+As an interesting aside, these emotions have simple ties to a risk/reward system:
+* Eager: Possible good state, approach.
+* Sad: Bad state.
+* Happy: Good state.
+* Stressed: Possible bad state, avoid.
 
-For the tetrads we have:
-A: 0 2 5 7
-B: 0 2 5 8, 0 3 5 7 
-C: 0 2 4 7, 0 3 5 8, 0 3 6 8
-D: 0 2 4 6
-E: 0 2 4 8
+Returning to the triad groups:
 
-0 2 4 6 is quite similar to 0 2 6.
-0 2 4 7 is quite similar to 0 4 7.
-0 2 4 8 is simillar to 0 4 8.
-0 2 5 7 is like 0 2 and 0 5.
-0 2 5 8 is like a richer more restless 0 3 7.
-0 3 5 7 is like 0 3 7 with a richer sound.
-0 3 5 8 is like 0 4 7 with a richer sound. 
-0 3 6 8 is like 0 4 7 but restless. 
+* Eager: 0 2 5, 0 2 7
+  * 0 2 5 and 0 2 7 are similar to 0 5.
+* Sad: 0 3 5, 0 3 7
+  * 0 3 5 and 0 3 7 are quite similar and has the darkness of 0 3. 
+  * 0 3 5 is perhaps a bit brighter than 0 3 7 which is on the sadder side.
+* Happy: 0 2 4, 0 4 7
+  * 0 2 4 and 0 4 7 are similar to 0 4. A bright happy feel, with more eagerness in 0 2 4 and more a restful, content feeling in 0 4 7.
+* Stressed: 0 2 6, 0 3 6, 0 4 6
+  * 0 2 6 is less stressful than than 0 6 and the other two - more like 0 2, and it produces a nice cadence with 7 11 14 (as if the 0 2 6 is parsed as 24@7). 
+  * 0 3 6 quite similar to 0 6. 
+  * 0 4 6 picks up a more curious character.
+* Curious: 0 4 8
+  * 0 4 8 brings a new curious quality, a bit dreamy or confused (very similar to playing a whole tone scale).
 
+Curiousity might not fit directly into a risk/reward system but is instead a sort of complement, a neutral or cautious sort of approach instinct.
 
-TODO: note how :
+The tetrad groups:
+* Eager: 0 2 5 7
+  * Similar to 0 2 and 0 5.
+* Sad: 0 3 5 7 
+  * 0 3 5 7 is similar to 0 3 7. A bit less sad, a bit richer sound.
+* Happy: 0 2 4 7, 0 3 5 8
+  * 0 2 4 7 and 0 3 5 8 are quite similar to 0 4 7.
+* Curious: 0 2 4 6, 0 2 4 8, 0 2 5 8
+  * 0 2 4 6 is quite similar to 0 2 6.
+  * 0 2 4 8 is simillar to 0 4 8.
+  * 0 2 5 8 is like 0 4 6 with some sad nuance from 0 3 7.
+* Surprise: 0 3 6 8
+  * 0 3 6 8 is like 0 4 7 but a lot more eager. Like a positive stress, a happy surprise.
 
-* reduce total key set via necklaces, then placements, then minor seconds (dissonant except major seventh). Add 0 3 6 9 back in and also major seventh (technically a minor second but can be parsed as 15/8)
-* note how i.e. 0 6 is dissonant but 4 10 in 0 4 7 10 is less so, note how we can focus on the tritone interval within the larger chord, hinting at ASA. 
-This then can interact with e.g. a minor second 0 1 which might still sound dissonant as its inversion 1 12 but in the context of e.g. 8@1 it can sound consonant.
+For the pentads we have:
+* Eager: 0 2 4 7 9 (the pentatonic major scale)
+  * 0 2 4 7 9 is quite similar to 0 2 5 7
+* Curious: 0 2 4 6 9
+  * 0 2 4 6 9 is quite similar to 0 2 4 6, perhaps with a relaxed nuance
+
+From this I conclude there are at least 6 notable percepts of the semitone free necklaces: Eager, Sad, Happy, Stressed, Curious and Surprise.
+We can now map these to placement features, keeping in mind that more percepts might be needed; 
+some percepts could be time and ASA dependent,
+some might need minor seconds,
+some might be without placement inventory (such as 0 3 6 9 dim7).
+
+As we touched upon the subject of time dependency with the transposition of intervals, let's also make a note on ASA now:
+
+Compare the stressful 0 6 with the surprise of 0 4 7 10:
+<Player keys={[0, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 6" />
+<Player keys={[0, 4, 7, 10]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 10" />
+<Player keys={[4, 10]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 4 10" />
+
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 6 → 4 10" chords={[{keys: [0, 6], beat: 0, beats: 4}, {keys: [4, 10], beat: 4, beats: 4}]} />
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 6 -> 0 4 7 10" chords={[{keys: [0, 6], beat: 0, beats: 4}, {keys: [0, 4, 7, 10], beat: 4, beats: 4}]} />
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 4 10 -> 0 4 7 10" chords={[{keys: [4, 10], beat: 0, beats: 4}, {keys: [0, 4, 7, 10], beat: 4, beats: 4}]} />
+
+Comparing 0 6 and 4 10 I can find no way to make it anything but stressful, however adding the context of 0 4 7 10 around 4 10 changes the color of the sound.
+Indeed going from 0 6 to 0 4 7 10 the difference is quite large, but going from 4 10 into 0 4 7 10 I can try to focus on the 4 10 interval and keep it from merging -
+an experience similar to listening to multiple songs simultaneously, which is just ASA but applied to entire pieces of music 
+(a famous swedish christmas song, "Juligen" by Just D, uses this at 1:55 by overlaying other famous christmas songs onto their own).
+
+The point of these examples is to note that depending on how we focus on a key set we can perceive different layers of it, which can be exploited in composition.
+Indeed a similar effect can be found in relation to placements when listening to the minor second interval. 
+In 12-TET the interval 0 1 maps onto either 16/15 with reference on 0, or to 15/8 with reference on 1 (interval 1 12).
+By itself it is quite dissonant, even in its wider inverse form:
+
+<Player keys={[0, 1]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 1" />
+<Player keys={[1, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 1 12" />
+
+Merging it into 8@1 however removes the dissonance
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 1 12 → 1 5 8 12 15" chords={[{keys: [1, 12], beat: 0, beats: 4}, {keys: [1, 5, 8, 12, 15], beat: 4, beats: 4}]} />
+
+Even playing an explicit 0 1 can be merged:
+<Player keys={[1, 5, 8, 12, 13, 15]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 1 5 8 12 13 15" />
+Leading with the 12 13 makes it less easy to hide (ASA focus):
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 12 13 → 1 5 8 12 13 15" chords={[{keys: [12, 13], beat: 0, beats: 4}, {keys: [1, 5, 8, 12, 13, 15], beat: 4, beats: 4}]} />
 
 -- Unrevised below, see backlog for details --
 
