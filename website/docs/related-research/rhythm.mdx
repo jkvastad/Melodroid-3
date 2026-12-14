@@ -52,7 +52,19 @@ and also Manjanin/Woloso[^polak] with $3:4:5$ (slowed down to show the structure
 Original recordings can be found at [Polak's field recordings site](https://www.rainerpolak.de/field-recordings/audio-albums/).
 
 A consequence of integer ratio rhythms is that there exists a (possibly silent/virtual) reference pulse since all integer ratios are by definition multiples of the integer one.
-Such a fastest pulse is also known as the [Tatum](https://en.wikipedia.org/wiki/Tatum_(music)). 
+Such a fastest pulse is also known as the [Tatum](https://en.wikipedia.org/wiki/Tatum_(music)).
+
+Som notes on the fastest pulse:
+
+The fastest pulse in a pulse train people can reliably tap along with is 125ms.
+A converse finding is that the slowest pulse after which people start reacting rather than anticipating beats is 1800ms.[^repp2006]
+
+When playing instruments with an inherent delay such as midi keyboards, adding an artificial extra delay has a JND of 50-75ms, increasing as the inherent delay is adjusted between 0-512ms.[^schmid2024]
+
+Above 50 ms (below 20 Hz) click trains are generally perceived as rhythmic tapping, 
+and below 20 ms (above 50 Hz) click trains are perceived as pitch, 
+with a local optimal JND for pulse discrepancies at 100ms.
+This suggests two different mechanisms for temporal and spectral discrimination.[^ungan2014]
 
 An isochronous pulse train consisting of the fastest pulse can be grouped by twos and threes to produce any ratios e.g. $7+2+3 = (2+2+3)+2+3$.
 The groupings themselves are not isochronous as they do have different sizes ($7 \neq 2 \neq 3$), and in general isochrony is not needed for rhythm, 
@@ -197,3 +209,9 @@ Such rhytmic patterns can then be decorated with pitch at active (non-silent) pu
 [^kawase]: Kawase, Satoshi. "Is happier music groovier? The influence of emotional characteristics of musical chord progressions on groove." Psychological Research 88.2 (2024): 438-448.
 
 [^spiech]: Spiech, Connor, et al. "4/4 and more, rhythmic complexity more strongly predicts groove in common meters." Communications Psychology 3.1 (2025): 185.
+
+[^schmid2024]: Schmid, A., Ambros, M., Bogon, J., & Wimmer, R. (2024). Measuring the Just Noticeable Difference for Audio Latency. In *Proceedings of Audio Mostly 2024 – Explorations in Sonic Cultures (AM '24)*. ACM.
+
+[^repp2006]: Repp, B. H. (2006). Rate limits of sensorimotor synchronization. *Advances in Cognitive Psychology*, 2(2–3), 163–181.
+
+[^ungan2014]: Ungan, P., & Yagcioglu, S. (2014). Significant variations in Weber fraction for changes in inter-onset interval of a click train over the range of intervals between 5 and 300 ms. *Frontiers in Psychology*, 5, 1453.
