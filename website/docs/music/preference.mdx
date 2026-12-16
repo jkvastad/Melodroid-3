@@ -23,22 +23,76 @@ This raises some questions:
 
 To answer these we go into detail regarding the relationships between physical features of sound and perception.
 
-## Percepts of harmony
+## Percepts and physical features of harmony
 
-As we noted in the placements chapter, placements are the basis of perception by mapping frequency sets to patterns.
-The main features of a placement are:
+To better understand how perception arises from physical features we need a perception model.
+If the physical features constitute a (manageable) discrete state space we could check of all relevant states and complete the model.
 
-* Root position
-* LCM size
-* LCM constituent primes
+On the perceptual side we ultimately have people experiencing a state from the perception model's state space and mapping it to a perception.
+Since such judgements are subjective perception models are also subjective.
+However, if similarities between groups of people are similar, it might make more sense to speak of a general perception model (e.g. per culture models).
 
-Additional features affecting perception include:
+Let's look at the physical side and explore what constitutes the state space.
 
-* Organising music into discrete pulses (see rhythm chapter)
-* Auditory Scene Analysis, in essence the cocktail party problem but for placement features.
+### Physical state space
 
-Our task then is to create a model of perception which takes into account these features and maps them to perception.
-This perception model then can be used to further understanding of composition.
+In HPT, music is a reaction to sound. 
+Sound is pressure waves evolving over time.
+Such waves can be described as a superposition of simpler waves, breaking sound down into three main parameters; amplitude, frequency, and duration.
+
+Amplitude and duration are the primary features behind percepts of beat and rhythm, while frequency drives pitch and harmony percepts.
+These features have bounds in a musical context:
+
+* Amplitude is measured in SPL (Sound Pressure Level) or decibels dB:
+  * The lower bound is set by silence.
+  * The upper bound is set by sound becoming unpleasant (possibly even harmful, damaging the ear).
+* Duration is measured in seconds (or milliseconds):
+  * The lower bound is instantaneous events approximated with 0 seconds (i.e. a drum hit).
+  * The upper bound is an entire piece of music.
+* Frequency is measured in Hz:
+  * The lower bound is set by the lower range of human hearing, some 20-30hz.
+  * The upper bound is set by the higher range of human hearing, some 15-20khz.
+
+These initial bounds are quite large and continous in nature, but can become manageable and discrete with additional constraints.
+
+#### Discrete amplitude
+#### Discrete duration
+#### Discrete frequency
+
+-- Unrevised below, see backlog for details --
+
+TODO: relate perception to research on modes? see also "Musical Garden Paths: Evidence for Syntactic Revision Beyond the Linguistic Domain"
+
+* Key sets - absolute values and relative shapes.
+* Discrete time - pulse and rhythmic units.
+
+We also have neural processing of these physical features:
+
+* ASA (cocktail party problem) subsets of key sets
+* Placements (frequency patterns)
+  * Root position
+  * LCM size
+  * LCM constituent primes
+
+These have interactions:
+* A key set may or may not contain the root position of a superset placement
+* Placements of preceeding pulses and rhythmic units may affect subsequent ASA focus
+
+On the perception side we ultimately have people describing their experience listening to the physical features.
+
+The task of HPT is to create a model of harmony which takes into account these features and maps them to perception.
+This perception model can then be used to further our understanding of composition and experiencing music.
+
+We can start by asking ourselves what the state space of such a model is.
+On the physical side we have some bounds:
+* There is a [lower and upper pulse time set by biology](/docs/related-research/rhythm#rhythmic-preference-of-integer-ratios), some 50-100 ms for lower and 1800 ms for upper.
+* There is a finite range of keys [forced by hearing range](/docs/related-research/wave-pattern-length#limits-of-melodic-pitch) (about 50-5000 Hz corresponding to some 80 keys).
+  * Keys result from JND clustering onto good fractions within hearing range, producing 12-TET.
+
+On the neural side we have:
+* There is a finite number of ASA subsets.
+* There is a finite number of placements.
+
 
 Let's start out by looking at key sets and their placement inventories - the set of placements (full matches) for a given key set.
 For the simple dyad 0 7 we have 38 placements:
@@ -276,7 +330,7 @@ an experience similar to listening to multiple songs simultaneously, which is ju
 The point of these examples is to note that depending on how we focus on a key set we can perceive different layers of it, which can be exploited in composition.
 Indeed a similar effect can be found in relation to placements when listening to the minor second interval. 
 In 12-TET the interval 0 1 maps onto either 16/15 with reference on 0, or to 15/8 with reference on 1 (interval 1 12).
-By itself it is quite dissonant, even in its wider inverse form:
+By itself it is quite dissonant, but less so in its wider inverse form:
 
 <Player keys={[0, 1]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 1" />
 <Player keys={[1, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 1 12" />
@@ -289,7 +343,13 @@ Even playing an explicit 0 1 can be merged:
 Leading with the 12 13 makes it less easy to hide (ASA focus):
 <SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 12 13 → 1 5 8 12 13 15" chords={[{keys: [12, 13], beat: 0, beats: 4}, {keys: [1, 5, 8, 12, 13, 15], beat: 4, beats: 4}]} />
 
--- Unrevised below, see backlog for details --
+We are now prepared to start mapping features to percepts.
+
+TODO: expand on sounding placement roots versus key sets. Also explore why swing works with 0 4 7 10 when 0 is added from bebop but adding the 5 does not work for swing percept?
+TODO: expand on sounding placement roots versus key sets. Also explore why swing works with 0 4 7 10 when 0 is added from bebop but adding the 5 does not work for swing percept?
+TODO: expand on sounding placement roots versus key sets. Also explore why swing works with 0 4 7 10 when 0 is added from bebop but adding the 5 does not work for swing percept?
+TODO: expand on sounding placement roots versus key sets. Also explore why swing works with 0 4 7 10 when 0 is added from bebop but adding the 5 does not work for swing percept?
+TODO: expand on sounding placement roots versus key sets. Also explore why swing works with 0 4 7 10 when 0 is added from bebop but adding the 5 does not work for swing percept?
 
 If the brain looks for cheap patterns one could argue that the cheapest key sets use only prime 2, have small lcm sizes and a sounding root.
 The most expensive patterns would instead require a virtual (non-sounding) root, prime 5 usage and a large size (i.e. lcm 15).
