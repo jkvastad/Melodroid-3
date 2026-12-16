@@ -20,9 +20,9 @@ How do pattern bounds transfer to fraction bounds?
 A frequency $f = \frac{p}{q}$ affects a pattern in the following ways:
 
 * $q$ affects pattern length (WPL is lcm of denominators)
-* $p$ affects form - p per q literally means "p cycles of frequency f per q cycles of the reference frequency (1)"
-  * Large f (p >> q) means many peaks per reference cycle.
-  * Small f (p < q) means less than one peak per cycle, which might make it hard to track.
+* $p$ affects form - $p$ per $q$ literally means "$p$ cycles of frequency $f$ per $q$ cycles of the reference frequency ($1$)"
+  * Large $f$ ($p \gg q$) means many peaks per reference cycle.
+  * Small $f$ ($p < q$) means less than one peak per cycle, which might make it hard to track.
 * Number of frequencies in the set affect constituent parts
 
 A **good fraction** is a fraction which reduces complexity on a pattern via these relationships.
@@ -30,8 +30,8 @@ A **good fraction** is a fraction which reduces complexity on a pattern via thes
 ## Good bounds on fractions
 Let's investigate the bounds on good fractions in more detail:
 
-* A good fraction is not too large or small and has a small q. 
-* Good fractions will be put into sets with each other, small primes in q are thus beneficial as they keep lcm and pattern size small.
+* A good fraction is not too large or small and has a small $q$. 
+* Good fractions will be put into sets with each other, small primes in $q$ are thus beneficial as they keep lcm and pattern size small.
 * It is advantageous if bounds on the denominator also apply to the numerator: 
 it is unknown how the reference point is chosen and renormalising fraction sets pushes numerators into the denominators of the other fractions.
 
@@ -57,7 +57,7 @@ $\mathrm{WPD} = 4 \cdot \frac{1000}{100} = 40\ \mathrm{ms}$.
 Music (at least orchestra and opera) lives mostly in the C2–C6 range (≈ 65–1047 Hz fundamental). 
 Lower frequencies produce longer-duration patterns, so $100\ \mathrm{Hz}$ serves as a useful worst case for WPD. 
 
-A max q of 5 then stays within 50s.
+A max $q$ of 5 then stays within $50\ \mathrm{ms}$.
 
 This is however merely a ball-park estimate on upper bounds of pattern complexity and the brain might in practice have mechanisms to exploit patterns before they are fully formed,
 such as [neural resonance](../related-research/wave-pattern-length.mdx#neural-resonance), 
