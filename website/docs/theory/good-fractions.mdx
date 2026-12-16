@@ -7,44 +7,115 @@ import Player from '@site/src/components/Player';
 
 # Good Fractions
 
-When expressing simultaneous notes as fractions of a reference note, some fractions are better
-than others at forming a repeating pattern over a short time period. 
+For a set of frequencies to have a pattern at all their relationship to a reference tone must be that of fractions.
 
-A **good fraction** is one whose numerator and denominator are both small and built only from small primes — the two
-properties that keep the [wave pattern length](../intro.mdx#harmonic-pattern-theory) short.
-The idea is that the brain effectively hears real valued frequencies and maps them onto good fractions for pattern matching.
+Fractions and patterns are thus intrinsically linked, and any bounds on patterns we make also apply to fractions.
+For instance we intuit that patterns cannot be too complex; size, constituents and form are bounded.
 
-The reason numerators also contribute to low WPL is because of renormalization, where we make a ratio in a set of frequencies the reference note.
-For instance, $\{1,\ 5/4,\ 3/2\}$ renormalised to base $5/4$ becomes $\{4/5,\ 1,\ 6/5\}$. 
-The numerator then becomes a factor in the denominator, illustrating why numerators share the same constraints as denominators.
+This implies that some fractions are better than others at forming a repeating pattern over a short time period.
+Simple is cheaper, and cheaper is usually better.
 
+How do pattern bounds transfer to fraction bounds?
+
+A frequency $f = \frac{p}{q}$ affects a pattern in the following ways:
+
+* $q$ affects pattern length (WPL is lcm of denominators)
+* $p$ affects form - p per q literally means "p cycles of frequency f per q cycles of the reference frequency (1)"
+  * Large f (p >> q) means many peaks per reference cycle.
+  * Small f (p < q) means less than one peak per cycle, which might make it hard to track.
+* Number of frequencies in the set affect constituent parts
+
+A **good fraction** is a fraction which reduces complexity on a pattern via these relationships.
+
+## Good bounds on fractions
+Let's investigate the bounds on good fractions in more detail:
+
+* A good fraction is not too large or small and has a small q. 
+* Good fractions will be put into sets with each other, small primes in q are thus beneficial as they keep lcm and pattern size small.
+* It is advantageous if bounds on the denominator also apply to the numerator: 
+it is unknown how the reference point is chosen and renormalising fraction sets pushes numerators into the denominators of the other fractions.
+
+### Wave Pattern Duration
+Total pattern size can be estimated from the human hearing range - 
+a pattern evolves over time and musical pitch is tied to sound frequency. 
+If the pattern is too long it falls into the rhythm domain of sound and it becomes implausible that it affects harmony which is in the pitch domain.
+
+The lower frequency threshold of human hearing is about $20\ \mathrm{Hz}$,
+thus a wave pattern lasting more than roughly $50\ \mathrm{ms}$ is unlikely to be recognised as a pattern, instead being recognised as a rhythmic beat.
+
+For melody, the [lower limit of melodic pitch](related-research/wave-pattern-length.mdx#lower-limit-of-melodic-pitch) is closer to 30hz, allowing the wave pattern only some 33ms. 
+
+The **wave pattern duration** (WPD) for a fundamental $f_0$ is
+
+$$
+\mathrm{WPD} = \mathrm{WPL} \cdot \frac{1000}{f_0}\ \mathrm{ms}.
+$$
+
+For a fundamental of $100\ \mathrm{Hz}$, the major chord (WPL $4$) gives
+$\mathrm{WPD} = 4 \cdot \frac{1000}{100} = 40\ \mathrm{ms}$.
+
+Music (at least orchestra and opera) lives mostly in the C2–C6 range (≈ 65–1047 Hz fundamental). 
+Lower frequencies produce longer-duration patterns, so $100\ \mathrm{Hz}$ serves as a useful worst case for WPD. 
+
+A max q of 5 then stays within 50s.
+
+This is however merely a ball-park estimate on upper bounds of pattern complexity and the brain might in practice have mechanisms to exploit patterns before they are fully formed,
+such as [neural resonance](../related-research/wave-pattern-length.mdx#neural-resonance), 
+where perhaps the real bottleneck for pattern complexity is the constituent primes of the fractions rather than total size.
+
+### Octave folding
+Regarding form of the pattern we noted that there could be too many or too few cycles per reference cycle:
+
+* Too few cycles leaves gaps in some reference cycles.
+* Too many becomes noise.
+
+A lower bound of 1 stops gaps from occuring.
+An upper bound reduces noise and thus it is desirable for it to be as small as possible.
+
+Frequencies outside the bounds can be expressed by folding them into the bounds.
+For an upper bound of 2 we call this **octave folding**.
+
+This upper bound of 2 has some merits in HPT:
+* The folding interval should be a whole number, since raising a note by a whole number never adds anything to its denominator and so never lengthens the pattern.
+* It should also be small, since it caps the number of peaks per reference cycle.
+* The smallest choice is 2, and folding then only ever changes the WPL by factors of 2, the smallest prime.
+
+Perception points to the same interval, though through different effects which should not be confused:
+
+* **Fusion ("same sound").** Two notes played *simultaneously* are most often heard as one sound when they are an octave apart. This holds across cultures (US and Tsimane' listeners).[^mcpherson]
+* **Octave equivalence ("same note").** Two notes played *one after another* are heard as the same note in different octaves.
+  * Brain responses in three-month-old infants separate C from G regardless of octave.[^gennari]
+  * In mostly musically trained listeners, the similarity of successive octaves appears to share its origin with fusion.[^demany]
+* **Inversions.** The brains of newborns respond to dissonant and minor chords among root position major chords, but show no detectable response to inverted major chords.[^virtala]
+* **Scales.** The octave appears in scales across cultures more often than chance predicts, though not in every tradition.[^mcbride-scales]
+
+Good fractions are therefore listed on $[1, 2)$, where every note has one or two peaks in every reference cycle.
+
+Some caveats on octave folding:
+* Fusion does not imply octave equivalence, which depends on culture: US singers match pitch classes across octaves, the Tsimane' do not.[^jacoby]
+The Tsimane' still fuse octaves, but do not seem to hear the two notes as similar when they are played one after another.[^mcpherson] 
+Since we fold notes that sound simultaneously, fusion is the effect we lean on.
+* Folding technically discards the [voicing](../music/voicings.mdx): the chord as played can be more crowded than its folded pattern, or have gaps.
+* An inversion puts notes below the root, which leaves some of the root's cycles empty, and listeners do rate inverted major and minor triads as less consonant than root position ones.[^stolzenburg]
+* For six-note atonal chords, sharing the same pitch classes does not predict which chords sound alike.[^gibson]
 
 ## We Happy Few
 
-Fractions decide the length of a wave pattern, but wave pattern lengths have an upper bound via a wave pattern duration of some $50\ \mathrm{ms}$. At $100\ \mathrm{Hz}$ a wave has a period of $10\ \mathrm{ms}$ and would
-cap the WPL at $5$, allowing very few patterns. However, this limit is an estimate, and the real ceiling could be higher.
-
-Two factors keep the WPL manageable:
-
-- **Small numerators/denominators.** The WPL is the $\operatorname{lcm}$ of the denominators,
-  so small values keep it low. The numerators inherit the same
-  constraint via renormalisation.
-- **Small primes.** Because the WPL is an $\operatorname{lcm}$, denominators built from small primes ($2, 3, 5$)
-  cancel against each other when a set is renormalised to a different base, beneficial for small WPL.
-
-In practice a WPL of up to **24** is of interest. This is heavily influenced by the fact that the major
+In practice a WPL of up to 24 is of interest. This is heavily influenced by the fact that the major
 scale played as a chord (the $\mathrm{G}13 / \mathrm{Cmaj}13$ voicing) is a pattern of WPL $24$. 
+
 Reaching WPL $24$ requires numerators and denominators up to $16$ (e.g. $16/9$),
 and a size-$16$ fraction set equally admits the 12-tone equal temperament (12-TET) semitone approximation $16/15$.
+This can be achieved with our prime restriction of 5 and pushing a bit on the WPL bound.
 
-The possible good fractions are therefore a function of two parameters:
+In the upcoming chapters we will see how the adopted set of good fractions underpins consequences for everything from harmony and musical scales to keyboard construction.
 
-- `--max-size` — the largest allowed numerator or denominator (default $24$);
-- `--max-prime` — the largest prime allowed in their factorisations (default $5$).
-
-Every good fraction is mapped onto $[1, 2)$ for simplicity of expression.
+While i have tried to motivate the current fraction set from various physical, biological and behavioral considerations, the set is ultimately a guess.
+Some other set might prove more advantageous, or looking at harmony from patterns and fractions is perhaps simply the wrong perspective, 
+but as we shall see there are merits to this approach.
 
 ## Listing Fractions
+We can use the CLI to list good fractions.
 
 ```bash
 melodroid table good-fractions
@@ -78,5 +149,37 @@ fraction's frequency. `1/1` plays the bare reference.
 | $\frac{9}{5}$ | Minor seventh | <Player fractions={[1, 1.8]} label="▶ 9/5" /> |
 | $\frac{15}{8}$ | Major seventh | <Player fractions={[1, 1.875]} label="▶ 15/8" /> |
 
-Interestingly the fractions fall into octave-complement pairs whose product is $2$ — $\frac{16}{15}$ with $\frac{15}{8}$, $\frac{10}{9}$ with $\frac{9}{5}$,
+The fractions fall into octave-complement pairs whose product is $2$ — $\frac{16}{15}$ with $\frac{15}{8}$, $\frac{10}{9}$ with $\frac{9}{5}$,
 $\frac{9}{8}$ with $\frac{16}{9}$, $\frac{6}{5}$ with $\frac{5}{3}$, $\frac{5}{4}$ with $\frac{8}{5}$, and $\frac{4}{3}$ with $\frac{3}{2}$ — leaving $\frac{1}{1}$ as its own mirror.
+
+### Aside: Euler's Tonnetz
+
+Euler arranged notes in a grid, later known as the **Tonnetz**, with perfect fifths ($3/2$) along one axis and major thirds ($5/4$) along the other.[^euler]
+Placed on this grid, the good fractions form a compact block around the reference:
+
+| | 2 fifths down | 1 fifth down | | 1 fifth up | 2 fifths up |
+| ---: | :---: | :---: | :---: | :---: | :---: |
+| **1 third up** | $10/9$ | $5/3$ | $5/4$ | $15/8$ | ($45/32$) |
+| | $16/9$ | $4/3$ | $\mathbf{1}$ | $3/2$ | $9/8$ |
+| **1 third down** | ($64/45$) | $16/15$ | $8/5$ | $6/5$ | $9/5$ |
+
+The overlap is by construction. With a max prime of $5$ and the octaves folded away, only the primes $3$ and $5$ remain, and these are the two axes of the Tonnetz.
+The max size then decides how far out we go. It stops at this block and leaves out the two corners in parentheses, both of which are tritones.
+
+[^euler]: Leonhard Euler, *Tentamen novae theoriae musicae ex certissimis harmoniae principiis dilucide expositae*. St. Petersburg: Typographia Academiae Scientiarum, 1739. English translation by Charles S. Smith, June 1960. Excerpts discussed and explained: [Music translated into Mathematics: Leonhard Euler](http://tonalsoft.com/monzo/euler/euler-en.aspx)
+
+[^mcpherson]: Malinda J. McPherson et al., "Perceptual fusion of musical notes by native Amazonians suggests universal representations of musical intervals," *Nature Communications*, vol. 11, art. 2786, 2020. [doi:10.1038/s41467-020-16448-6](https://doi.org/10.1038/s41467-020-16448-6).
+
+[^jacoby]: Nori Jacoby et al., "Universal and non-universal features of musical pitch perception revealed by singing," *Current Biology*, vol. 29, no. 19, pp. 3229–3243, 2019. [doi:10.1016/j.cub.2019.08.020](https://doi.org/10.1016/j.cub.2019.08.020).
+
+[^gennari]: Giulia Gennari and Ghislaine Dehaene-Lambertz, "The neural reality of pitch chroma in early infancy," *Developmental Science*, vol. 28, no. 4, e70037, 2025. [doi:10.1111/desc.70037](https://doi.org/10.1111/desc.70037).
+
+[^demany]: Laurent Demany et al., "The perception of octave pitch affinity and harmonic fusion have a common origin," *Hearing Research*, vol. 404, art. 108213, 2021. [doi:10.1016/j.heares.2021.108213](https://doi.org/10.1016/j.heares.2021.108213).
+
+[^mcbride-scales]: John M. McBride, Sam Passmore and Tsvi Tlusty, "Convergent evolution in a large cross-cultural database of musical scales," *PLOS ONE*, vol. 18, no. 12, e0284851, 2023. [doi:10.1371/journal.pone.0284851](https://doi.org/10.1371/journal.pone.0284851).
+
+[^stolzenburg]: Frieder Stolzenburg, "Harmony perception by periodicity detection," *Journal of Mathematics and Music*, vol. 9, no. 3, pp. 215–238, 2015. [doi:10.1080/17459737.2015.1033024](https://doi.org/10.1080/17459737.2015.1033024). Preprint: [arXiv:1306.6458](https://arxiv.org/abs/1306.6458). The tuning is Definition 1; the triad ratings are in Table 5, taken from Johnson-Laird et al. (2012).
+
+[^virtala]: Paula Virtala et al., "Newborn infants' auditory system is sensitive to Western music chord categories," *Frontiers in Psychology*, vol. 4, art. 492, 2013. [doi:10.3389/fpsyg.2013.00492](https://doi.org/10.3389/fpsyg.2013.00492).
+
+[^gibson]: Don B. Gibson, "The effects of pitch and pitch-class content on the aural perception of dissimilarity in complementary hexachords," *Psychomusicology*, vol. 12, pp. 58–72, 1993.
