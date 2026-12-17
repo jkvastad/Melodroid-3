@@ -36,6 +36,10 @@ $$
 a + ac = b - bc \quad\Longrightarrow\quad c = \frac{b - a}{b + a}.
 $$
 
+Note that $c$ is a *radius*: each fraction's bin reaches only halfway to its neighbour, where the
+two meet. So $c$ is roughly *half* the multiplicative gap between the fractions
+($c \approx (b/a - 1)/2$ for small gaps), not the gap itself.
+
 ## Listing Bin Overlaps
 We can list all pairs of potentially overlapping neighbours, including the octave, with the following command:
 
@@ -99,6 +103,16 @@ images that fall outside the good fractions, and **LCM** is the wave pattern len
 set. **→ good** snaps each image to its nearest good fraction (the snapped values are **bolded**),
 **LCM ✓** is the wave pattern length of the snapped set (`—` when nothing changed), and $c$ / $c\,\%$
 report the largest snap the row required.
+
+As above, this $c$ is the symmetric crossover radius, not the distance the image was moved. For
+example, snapping $27/16 \to 5/3$ crosses the syntonic comma $81/80$ (a $1.25\%$ ratio), yet reports
+$c = 1/161 \approx 0.62\%$ — the bin only has to reach halfway to its neighbour, so $c$ is half the
+gap, the same measure as the bin-overlaps table above.
+
+It is the same *formula* as that table but a different *quantity*: there $c$ was the crossover radius
+between two adjacent good fractions, whereas here $c$ is the largest snap (image $\to$ nearest good
+fraction) the row required. A $c\,\%$ in these renormalisation tables therefore should not be matched
+up against a $c\,\%$ from the bin-overlaps table — same metric, different pairs.
 
 While producing sets of good fractions, the resulting sets can produce quite large lcms.
 One could argue that choosing slightly worse approximations might produce a beneficial total lcm.
