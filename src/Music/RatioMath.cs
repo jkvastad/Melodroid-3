@@ -31,7 +31,7 @@ public static class RatioMath
     {
         var direct = (v - g) / g;
         var wrapUp = (2.0 * v - g) / g;
-        var wrapDn = (v - 2.0 * g) / g;
+        var wrapDn = (v - 2.0 * g) / (2.0 * g);
         var best = direct;
         if (Math.Abs(wrapUp) < Math.Abs(best)) best = wrapUp;
         if (Math.Abs(wrapDn) < Math.Abs(best)) best = wrapDn;

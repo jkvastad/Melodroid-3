@@ -92,10 +92,25 @@ public class RatioMathTests
     [Fact]
     public void CircularSignedRelative_wrap_down_when_v_high_g_low()
     {
-        // v â‰ˆ 1.9999 and g â‰ˆ 1.0001 â€” wrapDn = (1.9999 - 2*1.0001)/1.0001 â‰ˆ -0.000300.
+        // v â‰ˆ 1.9999 and g â‰ˆ 1.0001 â€” v wraps down to v/2 â‰ˆ 0.99995, so the signed offset is
+        // (v/2 - g)/g = (1.9999/2 - 1.0001)/1.0001 â‰ˆ -0.00014999.
         var r = RatioMath.CircularSignedRelative(1.9999, 1.0001);
-        Math.Abs(r).Should().BeLessThan(0.001);
         r.Should().BeLessThan(0.0); // wrapDn is negative
+        var expected = (1.9999 / 2.0 - 1.0001) / 1.0001; // independent oracle: halve v, then compare to g
+        r.Should().BeApproximately(expected, 1e-12);
+    }
+
+    [Fact]
+    public void CircularSignedRelative_wrap_down_is_half_the_gap_not_double()
+    {
+        // Regression for the octave-sweep docs example: reference 1.0010, input 1.0, column 1/1.
+        // 1.0/1.0010 folds up into [1, 2) as â‰ˆ1.998002 (just below the octave), which wraps down
+        // to â‰ˆ0.999001 and sits -0.0999% from 1/1 â€” NOT the -0.1998% a doubled distance would give.
+        var v = RatioMath.OctaveNormalize(1.0 / 1.0010);
+        var r = RatioMath.CircularSignedRelative(v, 1.0);
+        var expected = (v / 2.0 - 1.0) / 1.0; // independent oracle: halve the wrapped v
+        r.Should().BeApproximately(expected, 1e-12);
+        r.Should().BeApproximately(-0.000999, 1e-6);
     }
 }
 

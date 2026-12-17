@@ -23,7 +23,7 @@ export function octaveNormalize(r: number): number {
 export function circularSignedRelative(v: number, g: number): number {
   const direct = (v - g) / g;
   const wrapUp = (2.0 * v - g) / g;
-  const wrapDn = (v - 2.0 * g) / g;
+  const wrapDn = (v - 2.0 * g) / (2.0 * g);
   let best = direct;
   if (Math.abs(wrapUp) < Math.abs(best)) best = wrapUp;
   if (Math.abs(wrapDn) < Math.abs(best)) best = wrapDn;
