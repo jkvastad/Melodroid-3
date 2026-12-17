@@ -71,13 +71,14 @@ Music seems to need a lot fewer levels:
 
 A small roster of levels should then be enough, as long as it can express the accents we listen for.
 Adults with and without musical training follow two layers of accents at the same time, the beat and the measure.[^nave]
-Two layers sort the pulses into three strengths, and a pulse can also be silent:
+Every measure starts on a beat, so a pulse starts either both a measure and a beat, only a beat, or neither of them.
+This gives three strengths, and a pulse can also be silent:
 
 | Level | Role |
 | :--- | :--- |
-| strong | start of a measure |
-| medium | start of the other beats |
-| weak | remaining pulses |
+| strong | starts a measure and a beat |
+| medium | starts a beat |
+| weak | starts neither |
 | silent | felt but not played |
 
 These are the levels used in the [rhythm examples](/docs/related-research/rhythm#additive-and-divisive-patterns).
@@ -125,7 +126,8 @@ As a check we can count the pulses in some common structures, most of them from 
 
 Everything but the last row fits within 12 pulses, and the last row can be described as two patterns of 8.
 
-At 100-150 ms per pulse, 12 pulses take 1.2-1.8 s. The pulse then stays above its lower bound, while a repeated pattern stays below the upper one so that the start of each repetition can be felt as a pulse of its own.
+At 100-150 ms per pulse, 12 pulses take 1.2-1.8 s.
+This respects both of the bounds above: a single pulse is at least 100 ms, so it is not too fast to carry a meter, and a full pattern is at most 1800 ms, so we can still anticipate when it starts over.
 
 This puts all durations on **patterns of up to 12 pulses, each 100-150 ms long** (the same as four pulses per beat at 100-150 bpm).
 Slower music fits by leaving more of the pulses silent.
@@ -141,7 +143,7 @@ How far back do we have to look?
 For harmony we can then make do with **two steps in time: the current chord and the one before it**.
 
 This leaves out the slower influence of a scale, which might have to be added back later.
-Indeed it may turn out that was matters is a primed context of placements, which is more in line with two steps in time - current time and the previous priming time.
+Indeed it may turn out that what matters is a primed context of placements, which is more in line with two steps in time - current time and the previous priming time.
 
 #### Discrete frequency
 
@@ -156,6 +158,7 @@ Each key either sounds or not, giving $2^{88}$ key sets. The following constrain
 | Octaves are equal | 4095 |
 | Transpositions are equal | 351 |
 | At least one placement | 103 |
+| Equal placement inventories | 28 |
 
 **Octaves are equal.** [Octave folding](/docs/theory/good-fractions#octave-folding) leaves 12 keys and $2^{12} - 1 = 4095$ non-silent key sets.
 It also makes all voicings of a chord equal, including its inversions. Inverting a chord moves the lowest key up an octave, so 0 4 7 becomes 4 7 12 and then 7 12 16, all of which are the same keys modulo 12.
@@ -173,18 +176,43 @@ How much is lost?
 <Player keys={[4, 7, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 4 7 12" />
 <Player keys={[7, 12, 16]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 7 12 16" />
 
-All versions of 0 4 7 sound bright, while all versions of 0 3 7 sound darker. Since this difference is what separates the major and minor modes we can call it **modal color**.
-Ratings from other listeners point the same way:
+All versions of 0 4 7 sound bright, while all versions of 0 3 7 sound darker.
+Music theory orders modes in the same way, from bright to dark.[^hamm] In HPT terms the modes are the seven lcm 24 placements which contain key 0:
 
-* **Modal color survives.** 410 listeners have rated 0 4 7 and 0 3 7 in all inversions.[^lahdelma2016] How positive they sound, which is the closest the ratings get to modal color, differs by 2.3 (on a scale from 1 to 7) between the two chords, but by at most 0.2 between inversions of the same chord.
+| Mode | Placement | Keys | Tonic chord |
+| :--- | :--- | :--- | :--- |
+| Lydian | 24@7 | 0 2 4 6 7 9 11 | 0 4 7 |
+| Ionian (major) | 24@0 | 0 2 4 5 7 9 11 | 0 4 7 |
+| Mixolydian | 24@5 | 0 2 4 5 7 9 10 | 0 4 7 |
+| Dorian | 24@10 | 0 2 3 5 7 9 10 | 0 3 7 |
+| Aeolian (minor) | 24@3 | 0 2 3 5 7 8 10 | 0 3 7 |
+| Phrygian | 24@8 | 0 1 3 5 7 8 10 | 0 3 7 |
+| Locrian | 24@1 | 0 1 3 5 6 8 10 | 0 3 6 |
+
+Each row lowers one key compared to the row above. Between mixolydian and dorian key 4 is lowered to key 3, which turns 0 4 7 into 0 3 7, and this is also where the bright modes end and the dark modes begin.
+Listeners hear much of the same order: a melody sounds less happy the further down the table its mode is, except for lydian which sounds less happy than ionian.[^temperley]
+Borrowing from the modes, we will use **modal color** for how bright or dark a key set sounds.
+
+Do people hear the inversions in the same way? Two sets of public ratings can tell us:
+
+* **Emotion ratings.** 410 listeners rated 15 chords, including all inversions of 0 4 7 and 0 3 7, on for example how positive and how tense they sound. The scale goes from 1 to 7.[^lahdelma2016]
+* **Consonance ratings.** 30 listeners, half of them music students, rated how pleasant every chord with 2-4 keys within an octave sounds. The scale goes from 1 to 4.[^bowling] We will return to these ratings several times.
+
+For the most part they do:
+
+* **Modal color survives.** The closest the ratings get to modal color is how positive the chords sound. 
+This differs by 2.3 between 0 4 7 and 0 3 7, but by at most 0.2 between inversions of the same chord. 
+It matters a bit more for 0 3 5 8, which contains both of them (as 8 12 15 and 5 8 12): with 0 4 7 at the bottom (0 4 7 9) it is rated 0.4 higher than with 0 3 7 at the bottom (0 3 7 10).
 * **Tension survives only partly.** It differs by 1.0 between the chords and by up to 0.6 between inversions, with the least tension when key 0 is the lowest key.
-* **Consonance mostly survives.** Every chord with 2-4 keys within an octave has been rated for consonance.[^bowling] Ignoring the inversion still explains 89% of the variation between triads and 79% between tetrads (33% and 26% is expected by chance).
-* **Voicings can still be told apart.** In a row of chords where one changes voicing and another changes [shape](/docs/music/placements#shapes-and-adjacency), listeners pick the two equally often as the one that stands out.[^jimenez2021] The longer the chords are held, the more the change of shape stands out.[^jimenez2025]
+* **Consonance mostly survives.** If we replace the rating of each chord with the average of its inversions, 89% of the variation between triads remains and 79% between tetrads.
+With chords averaged at random it would be 33% and 26%.
+* **Voicings can still be told apart.** In a row of chords where one changes voicing and another changes [shape](/docs/music/placements#shapes-and-adjacency), 
+listeners pick the two equally often as the one that stands out.[^jimenez2021] The longer the chords are held, the more the change of shape stands out.[^jimenez2025]
 
 So we can ignore inversions when it comes to modal color, and mostly for consonance.
 Tension also depends on which key is the lowest, so this might have to be added back later.
 
-Modal color has only been rated for these two shapes. For others we have to compare inversions by ear:
+The inversions of other shapes have not been rated for modal color, so for those we have to compare by ear:
 
 0 4 7 10 and its inversions:
 
@@ -264,9 +292,63 @@ That would leave only 26 shapes, but it also removes shapes which sound good:
 * **0 1 4 7** is part of 15@4 and 20@9. It sounds bad in any voicing.
 
 All four contain a minor second but to me only the last one sounds bad, so the minor second cannot be the whole explanation.
-(The consonance ratings do not separate the last two: averaged over inversions 0 3 7 11 gets 1.8 and 0 1 4 7 gets 1.9.)
 
-We therefore pause at **103 shapes**. This is still a rather large number and it will need further pruning, but first we need to know more about how placements are perceived.
+It also matters how the minor second is voiced. In the first three it consists of keys 0 and 11, which are only adjacent modulo 12. The other inversions of 0 3 7 11 put the two keys right next to each other:
+
+<Player keys={[3, 7, 11, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 3 7 11 12" />
+<Player keys={[7, 11, 12, 15]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 7 11 12 15" />
+<Player keys={[11, 12, 15, 19]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 11 12 15 19" />
+
+Other listeners also think that this sounds worse. 
+29 of the triad and tetrad shapes have exactly one minor second, and 28 of them are rated higher when the two keys are not adjacent (by 0.4 on average).[^bowling]
+The exception is 0 1 4 7, which is rated the same either way.
+So it is adjacent keys that sound bad, rather than minor seconds as such.
+Since octaves are equal, a shape does not tell which of its keys end up adjacent, and we should not remove shapes because of how some of their voicings sound.
+
+(Other listeners are less fond of 0 3 7 11 though. In this voicing it is rated 1.9, compared to 3.3 for 0 4 7 11, 1.7 for 0 1 4 7 and 2.0 for the average tetrad.)
+
+**Equal placement inventories.** The placements which contain a key set make up its **placement inventory**. 0 4 7 for example has an inventory of 23 placements, while 0 1 2 5 7 only has one.
+If harmony perception is based on placements, two shapes with the same inventory should be the same state.
+
+Inventories count as the same if they become equal after a common transposition, just like key sets.
+For example 0 1 2 5 7 is only part of 15@4, and 0 1 3 4 6 is only part of 15@3. Moving 0 1 3 4 6 by one key gives 1 2 4 5 7, which is only part of 15@4. Both shapes then have the same inventory, a single lcm 15 placement.
+
+This leaves **28 inventories**. Each one can be represented by its largest shape, made up of the keys which all of its placements have in common (the complete LCM families are in bold):
+
+* **1 key (1):** **`0`**
+* **2 keys (6):** `0 1` · `0 2` · `0 3` · `0 4` · **`0 5`** · `0 6`
+* **3 keys (7):** `0 1 4` · `0 1 5` · `0 2 5` · `0 2 7` · `0 3 5` · **`0 4 7`** · `0 4 8`
+* **4 keys (7):** `0 1 5 7` · **`0 2 4 7`** · `0 2 5 7` · `0 3 4 8` · `0 3 5 8` · `0 3 6 8` · `0 4 5 7`
+* **5 keys (3):** **`0 1 3 5 8`** · `0 1 3 6 8` · `0 2 4 7 9`
+* **6 keys (2):** **`0 1 3 5 8 9`** · **`0 2 4 5 7 9`**
+* **7 keys (2):** **`0 1 2 4 5 7 9`** · **`0 1 3 5 6 8 10`**
+
+How much is lost?
+
+* **Consonance mostly survives.** If we replace the rating of each shape with the average of its inventory, 91% of the variation between shapes of the same size remains, where 63% is expected by chance.[^bowling] In five other datasets, with 3-5 keys and other sounds and voicings, 90% remains where 64% is expected by chance.[^eerola]
+* **Modal color survives only partly.** 0 3 7 and 0 3 5 8 have the same inventory, but listeners place 0 3 5 8 halfway between 0 3 7 and 0 4 7: 3.3 for 0 3 7, 4.3-4.6 for 0 3 5 8 and 5.6 for 0 4 7.[^lahdelma2016] The inventory tells us which placements are possible, but which keys sound seems to matter as well.
+
+Only 13 of the inventories contain more than one shape. Here is the largest shape in each of them, followed by the same voicing with keys removed until it is one of the smaller shapes:
+
+| Placements | Shapes | Largest shape | Smaller shape |
+| :-: | :-: | :--- | :--- |
+| 14 | 2 | <Player keys={[0, 4, 7, 14]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 14" /> | <Player keys={[0, 4, 14]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 14" /> |
+| 12 | 2 | <Player keys={[0, 3, 7, 10]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7 10" /> | <Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7" /> |
+| 10 | 3 | <Player keys={[0, 4, 7, 17]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 17" /> | <Player keys={[0, 4, 17]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 17" /> |
+| 9 | 3 | <Player keys={[0, 4, 7, 11, 14]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 11 14" /> | <Player keys={[0, 4, 7, 11]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 11" /> |
+| 7 | 2 | <Player keys={[0, 3, 7, 10, 17]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7 10 17" /> | <Player keys={[0, 3, 7, 17]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7 17" /> |
+| 4 | 8 | <Player keys={[0, 3, 7, 10, 14, 17]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7 10 14 17" /> | <Player keys={[0, 3, 14]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 14" /> |
+| 4 | 2 | <Player keys={[0, 4, 8, 15]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 8 15" /> | <Player keys={[0, 4, 15]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 15" /> |
+| 3 | 3 | <Player keys={[0, 4, 7, 10]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 10" /> | <Player keys={[0, 4, 10]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 10" /> |
+| 3 | 3 | <Player keys={[0, 4, 6, 11]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 6 11" /> | <Player keys={[0, 4, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 6" /> |
+| 2 | 12 | <Player keys={[0, 4, 8, 11, 15, 18]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 8 11 15 18" /> | <Player keys={[0, 11, 15, 18]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 11 15 18" /> |
+| 2 | 4 | <Player keys={[0, 7, 11, 14, 17]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 7 11 14 17" /> | <Player keys={[0, 11, 17]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 11 17" /> |
+| 1 | 23 | <Player keys={[0, 3, 7, 11, 14, 17, 22]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7 11 14 17 22" /> | <Player keys={[0, 3, 7, 11]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7 11" /> |
+| 1 | 21 | <Player keys={[0, 4, 7, 11, 14, 17, 21]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 11 14 17 21" /> | <Player keys={[0, 4, 11, 17]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 11 17" /> |
+
+TODO: Do the two shapes in each row sound like the same thing? Those which do not have to be split again.
+
+We pause here at **28 inventories**.
 
 #### Discrete state space
 
@@ -276,19 +358,27 @@ Putting the three parameters together gives a candidate for the physical side of
 | :--- | :--- | :--- |
 | Amplitude | strong, medium, weak or silent | a key sounds or it does not |
 | Duration | patterns of up to 12 pulses | the current chord and the one before it |
-| Frequency | 4095 key sets | 103 shapes |
+| Frequency | 4095 key sets | 28 placement inventories |
 
 How many states are there to listen through for harmony?
 
-| State | Number of states |
-| :--- | --: |
-| One key set in isolation | 103 |
-| One key set, with the key set before it | 124 446 |
+For a single chord there are 28, one for each inventory.
+For a chord together with the chord before it we have to count pairs of inventories:
 
-Here both key sets have at least one placement, and pairs which become equal when transposed together are counted once.
+1. **Transpositions.** The distance between the two chords matters, so transpositions are no longer equal. 26 of the inventories have 12 different transpositions, while 0 6 repeats itself after 6 keys and 0 4 8 after 4. This gives $26 \cdot 12 + 6 + 4 = 322$ transposed inventories.
+2. **Pairs.** Any of them can come before any other, which gives $322 \cdot 322 = 103\,684$ pairs.
+3. **Common transpositions.** Moving both chords by the same distance does not change anything, e.g. 0 4 → 4 8 is the same state as 7 11 → 11 15. Each pair has 12 such versions, so we divide by 12: $103\,684 / 12 \approx 8640$ states.
 
-Single key sets are within reach, pairs of them are not.
-This is why further pruning matters: the number of pairs grows with the square of the number of shapes, so cutting the shapes in half leaves about a quarter of the pairs.
+(The exact number is 8646. The 36 pairs with only 0 6 have 6 versions and the 16 pairs with only 0 4 8 have 4, so we get $(103\,684 - 36 - 16) / 12 + 36 / 6 + 16 / 4 = 8646$.)
+
+The same calculation for the 103 shapes gives $101 \cdot 12 + 6 + 4 = 1222$ transposed shapes and $1222 \cdot 1222 / 12 \approx 124\,440$ states (exactly 124 446):
+
+| State | 103 shapes | 28 inventories |
+| :--- | --: | --: |
+| One chord in isolation | 103 | 28 |
+| One chord, with the chord before it | 124 446 | 8646 |
+
+At 5 seconds per pair it takes 12 hours to listen through the 8646 pairs, while the 124 446 pairs would take a full week, day and night.
 
 -- Unrevised below, see backlog for details --
 
@@ -1374,12 +1464,18 @@ Playing it perhaps causes preference to jank us away to 4@8, another side of the
 
 [^farbood]: Morwaread M. Farbood, "Memory of a tonal center after modulation," *Music Perception*, vol. 34, no. 1, pp. 71–93, 2016. [PDF](https://bpb-us-e1.wpmucdn.com/wp.nyu.edu/dist/f/11865/files/2020/08/Farbood_MP_2016_Memory_after_Modulation.pdf).
 
-[^lahdelma2016]: Imre Lahdelma and Tuomas Eerola, "Mild dissonance preferred over consonance in single chord perception," *i-Perception*, vol. 7, no. 3, 2016. [doi:10.1177/2041669516655812](https://doi.org/10.1177/2041669516655812). The differences between inversions are calculated from their published data, [doi:10.7910/DVN/GE5PPL](https://doi.org/10.7910/DVN/GE5PPL).
+[^hamm]: Chelsey Hamm, "Introduction to Diatonic Modes and the Chromatic Scale," in Mark Gotham et al., *Open Music Theory*, 2023. [Online](https://viva.pressbooks.pub/openmusictheory/chapter/intro-to-diatonic-modes-and-the-chromatic-scale/). The book calls this modal brightness.
 
-[^bowling]: Daniel L. Bowling, Dale Purves and Kamraan Z. Gill, "Vocal similarity predicts the relative attraction of musical chords," *Proceedings of the National Academy of Sciences*, vol. 115, no. 1, pp. 216–221, 2018. [doi:10.1073/pnas.1713206115](https://doi.org/10.1073/pnas.1713206115). The comparisons are calculated from their ratings as collected in [inconData](https://github.com/pmcharrison/inconData), leaving out chords which double the lowest key at the octave.
+[^temperley]: David Temperley and Daphne Tan, "Emotional connotations of diatonic modes," *Music Perception*, vol. 30, no. 3, pp. 237–257, 2013. [doi:10.1525/mp.2012.30.3.237](https://doi.org/10.1525/mp.2012.30.3.237). {/* CHECK: volume, pages and doi are from memory */} Locrian was not tested. They explain the order by familiarity: ionian is the most common mode, and a mode sounds less happy the more it differs from ionian.
+
+[^lahdelma2016]: Imre Lahdelma and Tuomas Eerola, "Mild dissonance preferred over consonance in single chord perception," *i-Perception*, vol. 7, no. 3, 2016. [doi:10.1177/2041669516655812](https://doi.org/10.1177/2041669516655812). The averages and differences are calculated from their published data, [doi:10.7910/DVN/GE5PPL](https://doi.org/10.7910/DVN/GE5PPL).
+
+[^bowling]: Daniel L. Bowling, Dale Purves and Kamraan Z. Gill, "Vocal similarity predicts the relative attraction of musical chords," *Proceedings of the National Academy of Sciences*, vol. 115, no. 1, pp. 216–221, 2018. [doi:10.1073/pnas.1713206115](https://doi.org/10.1073/pnas.1713206115). They used a piano sound in just intonation. The comparisons are calculated from their ratings as collected in [inconData](https://github.com/pmcharrison/inconData), where 4 is the most pleasant, leaving out chords which double the lowest key at the octave. The averages are reliable, but individual listeners agree poorly on tetrads.
 
 [^jimenez2021]: Ivan Jimenez, Tuire Kuusi and Juha Ojala, "Relative salience of chord-type and chord-voicing changes: A two-oddball paradigm," *Psychology of Music*, 2021. [doi:10.1177/03057356211055214](https://doi.org/10.1177/03057356211055214).
 
 [^jimenez2025]: Ivan Jimenez, Tuire Kuusi, Juha Ojala and Peter M. C. Harrison, "The effect of chord duration on the relative salience of chord-type and voicing changes," *Psychology of Music*, 2025. [doi:10.1177/03057356241247533](https://doi.org/10.1177/03057356241247533).
 
 [^harrison2018]: Counted in the chord collection [hcorp](https://github.com/pmcharrison/hcorp) from Peter M. C. Harrison and Marcus T. Pearce, "An energy-based generative sequence model for testing sensory theories of Western harmony," *Proceedings of the 19th International Society for Music Information Retrieval Conference*, pp. 160–167, 2018. The pop songs are from the McGill Billboard corpus (Burgoyne, 2011) and the jazz tunes from the iRb corpus (Broze and Shanahan, 2013).
+
+[^eerola]: Tuomas Eerola and Imre Lahdelma, "The anatomy of consonance/dissonance: Evaluating acoustic and cultural predictors across multiple datasets with chords," *Music & Science*, vol. 4, 2021. [doi:10.1177/20592043211030471](https://doi.org/10.1177/20592043211030471). Calculated from the ratings they collected in [anatomy-of-consonance](https://github.com/tuomaseerola/anatomy-of-consonance): two datasets from Johnson-Laird (2012), two from Lahdelma and Eerola (2020) and one from Popescu (2019). The remaining ones have no shapes with equal inventories to compare.
