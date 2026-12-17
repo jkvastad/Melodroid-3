@@ -60,85 +60,93 @@ The first answer makes the state space finite, the second makes it small.
 
 #### Discrete amplitude
 
-The smallest change in loudness we can hear is about 1.5 dB near the hearing threshold and about 0.5 dB for sounds 80 dB above it.[^jesteadt]
-Stacking such steps on top of each other gives some 90 levels, so the range is finite but still far from manageable.
+The smallest change in loudness we can hear in a piano tone is about 1 dB, or 3-4 steps on the 127 step velocity scale of a MIDI keyboard.[^slade]
+If this holds over the whole scale there are some 30-50 levels to tell apart, so the range is finite but still far from manageable.
 
 Music seems to need a lot fewer levels:
 
-* **Levels are hard to name.** The 90 levels only exist side by side. Asked to name the loudness of one tone at a time, listeners keep about five levels apart even when the tones are spread over 95 dB.[^miller]
-* **Contour matters more than level.** Pianists play the same dynamic marking at different loudness within a single recording.[^kosta]
-What listeners hold on to is the [contour](/docs/related-research/melody#octave-equivalence-and-octave-scrambling): 
-replace the ups and downs in pitch of a known melody with ups and downs in loudness and it is still recognised nearly as well.[^mcdermott2008]
+* **Levels are hard to name.** The 30-50 levels only exist side by side. Asked to name the loudness of one tone at a time, listeners keep about five levels apart even when the tones are spread over 95 dB.[^miller] Practice makes us better at naming pitch, but not at naming loudness.[^dodds]
+* **Contour matters more than level.** What listeners hold on to is the [contour](/docs/related-research/melody#octave-equivalence-and-octave-scrambling): replace the ups and downs in pitch of a known melody with ups and downs in loudness and it is still recognised nearly as well.[^mcdermott2008] Our expectations of where a contour goes next are also similar for pitch and loudness.[^graves]
 * **Timing matters more than loudness.** Both can create accents, but accents made by timing (how pulses are grouped e.g. isolated or in pairs) guide us more in finding the beat than accents made by loudness.[^bouwer]
 
-A small roster of levels should then be enough, as long as it can express the common accent contours.
-The [rhythm examples](/docs/related-research/rhythm#additive-and-divisive-patterns) already get by with four:
+A small roster of levels should then be enough, as long as it can express the accents we listen for.
+Adults with and without musical training follow two layers of accents at the same time, the beat and the measure.[^nave]
+Two layers sort the pulses into three strengths, and a pulse can also be silent:
 
 | Level | Role |
 | :--- | :--- |
 | strong | start of a measure |
-| medium | start of other groups |
+| medium | start of the other beats |
 | weak | remaining pulses |
 | silent | felt but not played |
+
+These are the levels used in the [rhythm examples](/docs/related-research/rhythm#additive-and-divisive-patterns).
+Finer levels do not seem to be needed. That we tell strong pulses from weak ones is well established, but a study looking for attention to a level in between found only weak support for it.[^katz]
 
 This puts the whole amplitude range on **four states per pulse**.
 For harmony even two might do - a key either sounds or it does not.
 
-Notably in music there is sometimes a crescendo effects where volume rises continously - this can be modeled as a drift between levels, rather than a large number of disscrete steps.
+Notably in music there is sometimes a crescendo effect where volume rises continuously - this can be modeled as a drift between levels, rather than a large number of discrete steps.
 
-We should also note that within a pulse keys need not have the same amplitude - different amplitudes might steer ASA by highlighting.
+We should also note that within a pulse keys need not have the same amplitude.
+The brain sorts a mix of sounds by their source, which is how we follow one voice in a crowded room. This is called Auditory Scene Analysis (ASA), and different amplitudes might steer ASA by highlighting subsets.
 
 #### Discrete duration
+People [map durations within rhythms onto integer ratios](/docs/related-research/rhythm#rhythmic-preference-of-integer-ratios):
 
-People [map durations onto integer ratios](/docs/related-research/rhythm#rhythmic-preference-of-integer-ratios), which implies a smallest pulse that all other durations are multiples of.
+* **When repeating rhythms.** Ask people to tap back a random rhythm of three intervals, then their own version of it and so on, and they drift towards small integer ratios. This was first shown in the US and among the Tsimane in Bolivia,[^jacoby2017] and later in all of 39 groups from 15 countries, though which ratios are favored varies by culture.[^jacoby2024]
+* **When naming rhythms.** Musicians were asked to write 66 rhythms of three intervals as notes, with the rhythms spread evenly over the ways to split one second. Only twelve rhythms were ever the most common answer, with simple integer ratios covering the largest areas.[^desain] The ratios that US listeners drift towards predict where the borders between these areas go.[^jacoby2024]
+
+Integer ratios imply a smallest pulse that all other durations are multiples of.
 The time between two neighbouring pulses is bounded in both directions:
 
 * **Shortest, about 100 ms.** Anything below 100-120 ms used to be considered too fast to carry a meter, but drummers from Ghana and Mali have been recorded keeping pulses of 80-100 ms.[^polak2018]
-* **Longest, about 1800 ms.** Beyond this we react to a pulse instead of anticipating it.[^repp2006]
+* **Longest, about 1800 ms.** Beyond this we tend to react to a pulse instead of anticipating it.[^repp2006] The limit is soft: anticipating slower pulses feels difficult, but people who are told to do so manage up to at least 3500 ms.[^repp2013]
 
-Two neighbouring sounds are then 1 to 18 pulses apart, rather than any duration between 0 and 1800 ms.
+How many pulses are needed to express the rhythms found in music?
+Recordings from all over the world share two traits which help us here: most use fewer than five different durations, and most group their beats in twos or threes.[^savage]
 
-Within the bounds, durations cluster much like frequencies cluster onto good fractions.
-Desain and Honing had musicians identify 66 rhythms of three intervals, spread evenly over the ways to split one second.[^desain]
-Only twelve rhythms were the most common answer anywhere in that space, with simple integer ratios claiming the largest areas.
-The borders between them moved when the listeners first heard a meter, so context matters.
-Most of the world's music also makes do with few different durations and groups its beats in twos or threes.[^savage]
+* Four different durations take up at least $1 + 2 + 3 + 4 = 10$ pulses.
+* Grouping the pulses evenly in both twos and threes requires a multiple of 6.
 
-How many pulses do we need? Counting them for some common structures:
+The smallest number of pulses which allows both is 12.
+As a check we can count the pulses in some common structures, most of them from the [rhythm page](/docs/related-research/rhythm):
 
-| Structure | Pulses per cycle | Cycle at 100 ms |
-| :--- | :-: | :-: |
-| triplet, waltz | 3 | 300 ms |
-| 4/4 | 4 | 400 ms |
-| 2:3 polyrhythm | 6 | 600 ms |
-| 4:3 polyrhythm | 12 | 1200 ms |
-| Maraka (7+2+3), Manjanin/Woloso (3+4+5) | 12 | 1200 ms |
-| 4/4 with four pulses per beat | 16 | 1600 ms |
+| Structure | Pulses |
+| :--- | :-: |
+| triplet, waltz | 3 |
+| 4/4 | 4 |
+| 2:3 polyrhythm | 6 |
+| Aksak (3+3+2 and 2+2+2+3) | 8 and 9 |
+| 2:5 polyrhythm | 10 |
+| 4:3 polyrhythm | 12 |
+| Maraka (7+2+3), Manjanin/Woloso (3+4+5) | 12 |
+| 4/4 with four pulses per beat | 16 |
 
-Twelve pulses fit everything but the last row.
-Even sixteen stay below 1800 ms, so that the start of each cycle can be felt as a pulse of its own.
+Everything but the last row fits within 12 pulses, and the last row can be described as two patterns of 8.
 
-Harmony might not need the full cycle, only enough time to capture how earlier chords color the current one:
+At 100-150 ms per pulse, 12 pulses take 1.2-1.8 s. The pulse then stays above its lower bound, while a repeated pattern stays below the upper one so that the start of each repetition can be felt as a pulse of its own.
 
-* **One preceding pulse goes a long way.** Flashing a chord for 50 ms is enough to speed up our processing of related chords, and waiting 2.5 seconds before playing them does not weaken the effect.[^tekman1992]
+This puts all durations on **patterns of up to 12 pulses, each 100-150 ms long** (the same as four pulses per beat at 100-150 bpm).
+Slower music fits by leaving more of the pulses silent.
+Such a model does not account for [microtiming](/docs/related-research/rhythm#microtiming), small deviations from the pulses which mostly seem to lower the urge to move.
+
+With four states per pulse, 12 pulses still give $4^{12} \approx 17$ million patterns.
+However, to describe how a chord is perceived we might not need the full rhythmic pattern it is part of, only the chord itself and what came shortly before it.
+How far back do we have to look?
+
+* **One chord back makes a difference.** Flashing a chord for 50 ms is enough to speed up our processing of related chords, and waiting 2.5 seconds before playing them does not weaken the effect.[^tekman1992] Later simulations show that short-term memory is enough to explain this: the first chord still lingers when the next one arrives.[^bigand2014]
 * **An established scale lasts longer.** Listeners are still influenced by it more than 10 seconds after the music has moved on to another scale,[^woolhouse] though perhaps not beyond 20.[^farbood]
 
-This means that the 1800 ms bound on pulses is not a bound on harmonic context.
+For harmony we can then make do with **two steps in time: the current chord and the one before it**.
 
-Rather than storing twenty seconds of pulses we could store what they leave behind.
-In HPT that would be a placement, and there are only 108 placements with different keys (9 shapes on 12 roots).
-A state is then the current key set together with the placement primed by earlier pulses.
-
-Context might be partly learned. Right after a chord (50 ms) the ear favors chords which sound similar to it, but half a second later convention has taken over.[^tekman1998]
-On the other hand, the priming above is also predicted by a model of auditory short-term memory which knows nothing of conventions.[^bigand2014]
+This leaves out the slower influence of a scale, which might have to be added back later.
+Indeed it may turn out that was matters is a primed context of placements, which is more in line with two steps in time - current time and the previous priming time.
 
 #### Discrete frequency
 
 Melodies are only recognised within some [30-5000 Hz](/docs/related-research/wave-pattern-length#limits-of-melodic-pitch), which is narrower than the range of hearing.
 In the [keyboard chapter](/docs/keyboard/a-good-keyboard) we clustered frequencies onto good fractions and landed in 12-TET, where 30-5000 Hz holds about 88 keys - the size of a piano.
-
-How close must a key be to its good fraction? As a comparison, a single overtone has to be mistuned by 1-3% before it stands out as a separate sound,[^moore] while the worst fit in 12-TET is 1.02%.
-The tolerance is 3-5 times larger for a 50 ms sound than for a 1.6 s one, so quick chords might cluster more loosely than held ones.
 
 Each key either sounds or not, giving $2^{88}$ key sets. The following constraints bring the number down:
 
@@ -148,88 +156,139 @@ Each key either sounds or not, giving $2^{88}$ key sets. The following constrain
 | Octaves are equal | 4095 |
 | Transpositions are equal | 351 |
 | At least one placement | 103 |
-| No minor seconds | 26 |
 
 **Octaves are equal.** [Octave folding](/docs/theory/good-fractions#octave-folding) leaves 12 keys and $2^{12} - 1 = 4095$ non-silent key sets.
-It also makes all voicings and inversions of a chord equal, since 0 4 7, 4 7 12 and 7 12 16 are the same keys modulo 12.
+It also makes all voicings of a chord equal, including its inversions. Inverting a chord moves the lowest key up an octave, so 0 4 7 becomes 4 7 12 and then 7 12 16, all of which are the same keys modulo 12.
 How much is lost?
 
-* **Color survives.** 410 listeners have rated 0 4 7 and 0 3 7 in all inversions.[^lahdelma2016] How positive they sound differs by 2.3 (on a scale from 1 to 7) between the two chords, but by at most 0.2 between inversions of the same chord.
-* **Tension survives only partly.** It differs by 1.0 between the chords and by up to 0.6 between inversions, with the least tension when key 0 is in the bass.
+0 3 7 and its inversions:
+
+<Player keys={[0, 3, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7" />
+<Player keys={[3, 7, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 3 7 12" />
+<Player keys={[7, 12, 15]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 7 12 15" />
+
+0 4 7 and its inversions:
+
+<Player keys={[0, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7" />
+<Player keys={[4, 7, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 4 7 12" />
+<Player keys={[7, 12, 16]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 7 12 16" />
+
+All versions of 0 4 7 sound bright, while all versions of 0 3 7 sound darker. Since this difference is what separates the major and minor modes we can call it **modal color**.
+Ratings from other listeners point the same way:
+
+* **Modal color survives.** 410 listeners have rated 0 4 7 and 0 3 7 in all inversions.[^lahdelma2016] How positive they sound, which is the closest the ratings get to modal color, differs by 2.3 (on a scale from 1 to 7) between the two chords, but by at most 0.2 between inversions of the same chord.
+* **Tension survives only partly.** It differs by 1.0 between the chords and by up to 0.6 between inversions, with the least tension when key 0 is the lowest key.
 * **Consonance mostly survives.** Every chord with 2-4 keys within an octave has been rated for consonance.[^bowling] Ignoring the inversion still explains 89% of the variation between triads and 79% between tetrads (33% and 26% is expected by chance).
-* **Voicings can still be told apart.** Musicians picked the odd one out of four triads, where the other three had the same [shape](/docs/music/placements#shapes-and-adjacency) in different voicings. They succeeded about half the time, where guessing gives a quarter.[^kuusi]
+* **Voicings can still be told apart.** In a row of chords where one changes voicing and another changes [shape](/docs/music/placements#shapes-and-adjacency), listeners pick the two equally often as the one that stands out.[^jimenez2021] The longer the chords are held, the more the change of shape stands out.[^jimenez2025]
 
-So inversions can be ignored for color, but the bass key needs to be brought back when we get to pull.
+So we can ignore inversions when it comes to modal color, and mostly for consonance.
+Tension also depends on which key is the lowest, so this might have to be added back later.
 
-TODO: Move the inversion players here. Color has only been tested for two chords, do the others behave the same?
+Modal color has only been rated for these two shapes. For others we have to compare inversions by ear:
+
+0 4 7 10 and its inversions:
+
+<Player keys={[0, 4, 7, 10]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 10" />
+<Player keys={[4, 7, 10, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 4 7 10 12" />
+<Player keys={[7, 10, 12, 16]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 7 10 12 16" />
+<Player keys={[10, 12, 16, 19]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 10 12 16 19" />
+
+Dyads:
+
+<Player keys={[0, 1]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 1" />
+<Player keys={[1, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 1 12" />
+
+<Player keys={[0, 2]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2" />
+<Player keys={[2, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 2 12" />
+
+<Player keys={[0, 3]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3" />
+<Player keys={[3, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 3 12" />
+
+<Player keys={[0, 4]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4" />
+<Player keys={[4, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 4 12" />
+
+<Player keys={[0, 5]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 5" />
+<Player keys={[5, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 5 12" />
+
+<Player keys={[0, 6]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 6" />
+<Player keys={[6, 12]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 6 12" />
 
 **Transpositions are equal.** Moving all keys by the same distance gives the same chord at another pitch height.
-Pitch height by itself carries little information - listeners can only name about six different pitches when tones are played one at a time.[^miller]
-Again color survives while tension does not: chords played an octave lower sound as positive as before but less tense (by 0.5).[^lahdelma2016]
+Pitch height by itself carries little information - listeners can only name about six different pitches when tones are played one at a time,[^miller] and somewhat more with practice.[^dodds]
+Again modal color survives while tension does not: chords played an octave lower sound as positive as before but less tense (by 0.5).[^lahdelma2016]
+
+
+This only works for chords in isolation. Here 0 4 is followed by three versions of its own shape:
+
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 4 → 4 12" chords={[{keys: [0, 4], beat: 0, beats: 4}, {keys: [4, 12], beat: 4, beats: 4}]} />
+
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 4 → 0 8" chords={[{keys: [0, 4], beat: 0, beats: 4}, {keys: [0, 8], beat: 4, beats: 4}]} />
+
+<SequencePlayer beatSec={0.5} fundamental={174.61} instrumentToggle label="▶ 0 4 → 4 8" chords={[{keys: [0, 4], beat: 0, beats: 4}, {keys: [4, 8], beat: 4, beats: 4}]} />
+
+4 12 has the same keys as 0 4 modulo 12 and keeps the modal color. 0 8 and 4 8 are transpositions of 0 4, and coming after 0 4 they sound darker.
+
 Collecting the transpositions of each key set gives 351 shapes, also known as binary necklaces.
 
-This only works for chords in isolation. Below we hear 0 4 followed by 4 12, 0 8 and 4 8.
-The first has the same keys modulo 12 and keeps its color. The other two are transpositions, and their color changes.
-With context we can only transpose everything at once, so adding time makes the state space grow (see [below](#discrete-state-space)).
+**At least one placement.** In HPT harmony perception is based on [placements](/docs/music/placements), so we only keep shapes which have one.
+All dyads and triads do, which means that this only removes shapes with four keys or more.
 
-**At least one placement.** In HPT perception is based on placements, so we keep the necklaces which have one.
-This only removes key sets of four keys or more, since all dyads and triads have a placement.
-
-**No minor seconds.** A minor second tends to make a key set dissonant and other percepts hard to judge.
-The consonance ratings agree: triads and tetrads without minor seconds average 2.5 on a scale from 1 to 4, those with average 1.6 and 1.8.[^bowling]
-There are some side effects:
-
-* **It is mostly about voicing.** Tetrads with adjacent keys average 1.7, but if the minor second is spread out to 11 keys the average is 2.3.
-* **It removes 0 4 7 11**, which is the second highest rated of all 165 tetrads. A necklace does not know how it is voiced.
-* **It removes all complete placements from lcm 8 and up**, since they all contain a minor second.
-* **It does most of the work.** On its own it leaves 30 necklaces, so demanding a placement only removes another four: 0 2 6 8, 0 3 6 9, 0 2 4 6 8 and 0 2 4 6 8 10.
-
-These four make a good control group. They have no minor second to blame, so if perception is based on placements they should stand out from the other 26:
+The removed shapes are rated as less consonant. Tetrads with a placement average 2.1 on a scale from 1 to 4, those without average 1.6.[^bowling]
+All but four of the 248 removed shapes also contain a minor second (two adjacent keys), which could be the real reason. The four without one are:
 
 <Player keys={[0, 2, 6, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 6 8" />
 <Player keys={[0, 3, 6, 9]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 6 9" />
 <Player keys={[0, 2, 4, 6, 8]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 6 8" />
 <Player keys={[0, 2, 4, 6, 8, 10]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 2 4 6 8 10" />
 
-The two tetrads do have the lowest ratings of the ten tetrad shapes without minor seconds (1.7 and 1.8, followed by 0 2 4 8 at 2.0).[^bowling]
+The two tetrads have the lowest ratings of the ten tetrad shapes without minor seconds (0 3 6 9 at 1.7 and 0 2 6 8 at 1.8, followed by 0 2 4 8 at 2.0).[^bowling]
 They are also the only ones with two tritones though, so placements are not the only possible explanation.
 
-TODO: Add 0 4 7 11 back as a 27th key set? (`--allow-maj7` in the CLI also brings it back, but along with 44 others.)
+As a check after the fact we can count chords in actual music.[^harrison2018]
+The 103 shapes cover 99.7% of the chords in 739 pop songs and 91.5% in 1186 jazz tunes.
+Most of what is missing in the jazz tunes is 0 2 3 6 9 and 0 3 6 9, so shapes without a placement might still have a role to play.
 
+**What about minor seconds?** Adjacent keys tend to make a chord dissonant, so it is tempting to remove all shapes with a minor second as well.
+That would leave only 26 shapes, but it also removes shapes which sound good:
+
+<Player keys={[0, 4, 7, 11, 14]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 11 14" />
 <Player keys={[0, 4, 7, 11]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 4 7 11" />
+<Player keys={[0, 3, 7, 11]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 3 7 11" />
 
-**Are 26 key sets enough?** As a check after the fact we can count chords in actual music.[^harrison2018]
-The 26 make up 93% of the chords in 739 pop songs and 75% in 1186 jazz tunes. Adding 0 4 7 11 gives 96% and 87%.
+* **0 4 7 11 14** is the complete 8@0, which we heard when [listening to LCM families](/docs/music/listening-to-lcm-families).
+* **0 4 7 11** only lacks key 14, and every placement which contains it also contains key 14 (key 2 modulo 12). It has the second highest rating of all 165 tetrads.[^bowling]
+* **0 3 7 11** is part of 15@2. It also sounds good - compare with 0 4 7 11 (good) and 0 1 4 7 (bad).
 
-**Canonical examples.** Listening through the 26 (see below) sorted them into seven percepts, each of which can be represented by one key set:
+<Player keys={[0, 1, 4, 7]} fundamental={174.61} gain={0.7} instrumentToggle defaultInstrument="piano" label="▶ 0 1 4 7" />
 
-| Percept | Canonical | Also heard in |
-| :--- | :--- | :--- |
-| Neutral | 0 | |
-| Eager | 0 5 | 0 2 · 0 2 5 · 0 2 7 · 0 2 5 7 · 0 2 4 7 9 |
-| Sad | 0 3 7 | 0 3 · 0 3 5 · 0 3 5 7 |
-| Happy | 0 4 7 | 0 4 · 0 2 4 · 0 2 4 7 · 0 3 5 8 |
-| Stressed | 0 6 | 0 2 6 · 0 3 6 · 0 4 6 |
-| Curious | 0 4 8 | 0 2 4 6 · 0 2 4 8 · 0 2 5 8 · 0 2 4 6 9 |
-| Surprise | 0 3 6 8 | |
+* **0 1 4 7** is part of 15@4 and 20@9. It sounds bad in any voicing.
 
-TODO: Compare with other listeners.
-Six of the triads have been described in free words by 20 musicians[^kuusi] (0 3 7 as sad, 0 4 7 as bright),
-and 14 chords have been rated on nine emotions by 269 listeners.[^lahdelma-single]
+All four contain a minor second but to me only the last one sounds bad, so the minor second cannot be the whole explanation.
+(The consonance ratings do not separate the last two: averaged over inversions 0 3 7 11 gets 1.8 and 0 1 4 7 gets 1.9.)
+
+We therefore pause at **103 shapes**. This is still a rather large number and it will need further pruning, but first we need to know more about how placements are perceived.
 
 #### Discrete state space
 
-How many states are there to listen through?
+Putting the three parameters together gives a candidate for the physical side of the perception model:
+
+| Parameter | Discrete states | Needed for harmony |
+| :--- | :--- | :--- |
+| Amplitude | strong, medium, weak or silent | a key sounds or it does not |
+| Duration | patterns of up to 12 pulses | the current chord and the one before it |
+| Frequency | 4095 key sets | 103 shapes |
+
+How many states are there to listen through for harmony?
 
 | State | Number of states |
 | :--- | --: |
-| One key set in isolation | 26 |
-| One key set, with a placement primed by earlier pulses | 2682 |
-| One key set, with the key set before it | 7406 |
-| As above, but only the seven canonical examples | 414 |
+| One key set in isolation | 103 |
+| One key set, with the key set before it | 124 446 |
 
-Single key sets are manageable, pairs of them are not.
-This is the payoff of the canonical examples: they make it feasible to study context as well.
+Here both key sets have at least one placement, and pairs which become equal when transposed together are counted once.
+
+Single key sets are within reach, pairs of them are not.
+This is why further pruning matters: the number of pairs grows with the square of the number of shapes, so cutting the shapes in half leaves about a quarter of the pairs.
 
 -- Unrevised below, see backlog for details --
 
@@ -1277,42 +1336,50 @@ perhaps 4@0 gives its typical 15@7 sound without key 3 because it becomes a clea
 Key 3 is also the only key completely absent from the 8@0,5 branches of 4@0. 
 Playing it perhaps causes preference to jank us away to 4@8, another side of the 1@0 graph, or to 4@3, another tonic graph entirely.
 
-[^jesteadt]: Walt Jesteadt, Craig C. Wier and David M. Green, "Intensity discrimination as a function of frequency and sensation level," *Journal of the Acoustical Society of America*, vol. 61, no. 1, pp. 169–177, 1977. [doi:10.1121/1.381278](https://doi.org/10.1121/1.381278). The number of steps (88 between 5 and 80 dB above threshold) is calculated from their fitted function, not given in the article.
+[^slade]: Teri Slade, Alex Gascon, Gilles Comeau and Donald Russell, "Just noticeable differences in sound intensity of piano tones in non-musicians and experienced pianists," *Psychology of Music*, vol. 51, no. 3, pp. 924–937, 2023. [doi:10.1177/03057356221126203](https://doi.org/10.1177/03057356221126203). They measured 2.7-4.5 velocity steps (0.7-1.2 dB) around velocity 65, the number of levels over the whole scale is calculated from this. The classic study on pure tones is Jesteadt, Wier and Green (1977), [doi:10.1121/1.381278](https://doi.org/10.1121/1.381278).
 
 [^miller]: George A. Miller, "The magical number seven, plus or minus two: Some limits on our capacity for processing information," *Psychological Review*, vol. 63, pp. 81–97, 1956. [Full text](https://psychclassics.yorku.ca/Miller/). Miller reviews experiments by others, the loudness data are from Garner (1953) and the pitch data from Pollack (1952).
 
-[^kosta]: Katerina Kosta, Oscar F. Bandtlow and Elaine Chew, "Dynamics and relativity: Practical implications of dynamic markings in the score," *Journal of New Music Research*, vol. 47, no. 5, pp. 438–461, 2018. Open access: [core.ac.uk](https://core.ac.uk/download/195278218.pdf). {/* CHECK: journal, volume and pages are from memory */}
+[^dodds]: Pennie Dodds, Christopher Donkin, Scott D. Brown and Andrew Heathcote, "Increasing capacity: Practice effects in absolute identification," *Journal of Experimental Psychology: Learning, Memory, and Cognition*, vol. 37, no. 2, pp. 477–492, 2011. [hdl:1959.13/931262](http://hdl.handle.net/1959.13/931262).
 
 [^mcdermott2008]: Josh H. McDermott, Andriana J. Lehr and Andrew J. Oxenham, "Is relative pitch specific to pitch?," *Psychological Science*, vol. 19, no. 12, pp. 1263–1271, 2008. [doi:10.1111/j.1467-9280.2008.02235.x](https://doi.org/10.1111/j.1467-9280.2008.02235.x). Open access: [PMC2841133](https://pmc.ncbi.nlm.nih.gov/articles/PMC2841133/).
 
+[^graves]: Jackson E. Graves, Christophe Micheyl and Andrew J. Oxenham, "Expectations for melodic contours transcend pitch," *Journal of Experimental Psychology: Human Perception and Performance*, vol. 40, no. 6, pp. 2338–2347, 2014. [doi:10.1037/a0038291](https://doi.org/10.1037/a0038291). Open access: [PMC4605576](https://pmc.ncbi.nlm.nih.gov/articles/PMC4605576/).
+
 [^bouwer]: Fleur L. Bouwer, J. Ashley Burgoyne, Daan Odijk, Henkjan Honing and Jessica A. Grahn, "What makes a rhythm complex? The influence of musical training and accent type on beat perception," *PLOS ONE*, vol. 13, no. 1, e0190322, 2018. [doi:10.1371/journal.pone.0190322](https://doi.org/10.1371/journal.pone.0190322).
+
+[^nave]: Jessica E. Nave-Blodgett, Joel S. Snyder and Erin E. Hannon, "Hierarchical beat perception develops throughout childhood and adolescence and is enhanced in those with musical training," *Journal of Experimental Psychology: General*, vol. 150, no. 2, pp. 314–339, 2021. Open access: [UNLV](https://oasis.library.unlv.edu/psychology_fac_articles/471).
+
+[^katz]: Jonah Katz, Emmanuel Chemla and Christophe Pallier, "An attentional effect of musical metrical structure," *PLOS ONE*, vol. 10, no. 11, e0140895, 2015. [doi:10.1371/journal.pone.0140895](https://doi.org/10.1371/journal.pone.0140895). The medium level had no clear effect over the group as a whole, only in an analysis added afterwards.
+
+[^jacoby2017]: Nori Jacoby and Josh H. McDermott, "Integer ratio priors on musical rhythm revealed cross-culturally by iterated reproduction," *Current Biology*, vol. 27, no. 3, pp. 359–370, 2017. [doi:10.1016/j.cub.2016.12.031](https://doi.org/10.1016/j.cub.2016.12.031).
+
+[^jacoby2024]: Nori Jacoby et al., "Commonality and variation in mental representations of music revealed by a cross-cultural comparison of rhythm priors in 15 countries," *Nature Human Behaviour*, vol. 8, pp. 846–877, 2024. [doi:10.1038/s41562-023-01800-9](https://doi.org/10.1038/s41562-023-01800-9). Open access: [PMC11132990](https://pmc.ncbi.nlm.nih.gov/articles/PMC11132990/). Small integers here means 1, 2 and 3.
+
+[^desain]: Peter Desain and Henkjan Honing, "The formation of rhythmic categories and metric priming," *Perception*, vol. 32, pp. 341–365, 2003. [doi:10.1068/p3370](https://doi.org/10.1068/p3370). Open access: [mcg.uva.nl](https://mcg.uva.nl/mcg-2023/papers/mmm-28.pdf). They also found that the borders move if a meter is heard first.
 
 [^polak2018]: Rainer Polak, "The lower limit for meter in dance drumming from West Africa," *Empirical Musicology Review*, vol. 12, no. 3–4, pp. 205–226, 2018. [doi:10.18061/emr.v12i3-4.4951](https://doi.org/10.18061/emr.v12i3-4.4951).
 
 [^repp2006]: Bruno H. Repp, "Rate limits of sensorimotor synchronization," *Advances in Cognitive Psychology*, vol. 2, no. 2–3, pp. 163–181, 2006. Open access: [DOAJ](https://doaj.org/article/dc3f29b3977e4adf8dfe9aa998eb40de).
 
-[^desain]: Peter Desain and Henkjan Honing, "The formation of rhythmic categories and metric priming," *Perception*, vol. 32, pp. 341–365, 2003. [doi:10.1068/p3370](https://doi.org/10.1068/p3370). Open access: [mcg.uva.nl](https://mcg.uva.nl/mcg-2023/papers/mmm-28.pdf).
+[^repp2013]: Bruno H. Repp and Yi-Huang Su, "Sensorimotor synchronization: A review of recent research (2006–2012)," *Psychonomic Bulletin & Review*, vol. 20, no. 3, pp. 403–452, 2013. [doi:10.3758/s13423-012-0371-2](https://doi.org/10.3758/s13423-012-0371-2).
 
 [^savage]: Patrick E. Savage, Steven Brown, Emi Sakai and Thomas E. Currie, "Statistical universals reveal the structures and functions of human music," *Proceedings of the National Academy of Sciences*, vol. 112, no. 29, pp. 8987–8992, 2015. [doi:10.1073/pnas.1414495112](https://doi.org/10.1073/pnas.1414495112).
 
-[^tekman1992]: Hasan G. Tekman and Jamshed J. Bharucha, "Time course of chord priming," *Perception & Psychophysics*, vol. 51, no. 1, pp. 33–39, 1992. [PubMed 1549422](https://pubmed.ncbi.nlm.nih.gov/1549422/). {/* CHECK: journal, volume and pages are from memory */}
+[^tekman1992]: Hasan G. Tekman and Jamshed J. Bharucha, "Time course of chord priming," *Perception & Psychophysics*, vol. 51, no. 1, pp. 33–39, 1992. [PubMed 1549422](https://pubmed.ncbi.nlm.nih.gov/1549422/).
 
-[^woolhouse]: Matthew Woolhouse, Ian Cross and Timothy Horton, "Perception of nonadjacent tonic-key relationships," *Psychology of Music*, vol. 44, no. 4, pp. 802–815, 2016. {/* CHECK: add doi */}
+[^bigand2014]: Emmanuel Bigand, Charles Delbé, Bénédicte Poulin-Charronnat, Marc Leman and Barbara Tillmann, "Empirical evidence for musical syntax processing? Computer simulations reveal the contribution of auditory short-term memory," *Frontiers in Systems Neuroscience*, vol. 8, art. 94, 2014. [doi:10.3389/fnsys.2014.00094](https://doi.org/10.3389/fnsys.2014.00094). Figure 3 simulates Tekman and Bharucha (1992).
 
-[^farbood]: Morwaread M. Farbood, "Memory of a tonal center after modulation," *Music Perception*, vol. 34, no. 1, pp. 71–93, 2016. [PDF](https://bpb-us-e1.wpmucdn.com/wp.nyu.edu/dist/f/11865/files/2020/08/Farbood_MP_2016_Memory_after_Modulation.pdf). {/* CHECK: volume and pages are from memory */}
+[^woolhouse]: Matthew Woolhouse, Ian Cross and Timothy Horton, "Perception of nonadjacent tonic-key relationships," *Psychology of Music*, vol. 44, no. 4, pp. 802–815, 2016.
 
-[^tekman1998]: Hasan G. Tekman and Jamshed J. Bharucha, "Implicit knowledge versus psychoacoustic similarity in priming of chords," *Journal of Experimental Psychology: Human Perception and Performance*, vol. 24, no. 1, pp. 252–260, 1998. [Abstract](https://avesis.metu.edu.tr/yayin/5977851e-5985-41db-b2ae-fcae8b2ae1bf/implicit-knowledge-versus-psychoacoustic-similarity-in-priming-of-chords). {/* CHECK: journal, volume and pages are from memory */}
-
-[^bigand2014]: Emmanuel Bigand, Charles Delbé, Bénédicte Poulin-Charronnat, Marc Leman and Barbara Tillmann, "Empirical evidence for musical syntax processing? Computer simulations reveal the contribution of auditory short-term memory," *Frontiers in Systems Neuroscience*, vol. 8, art. 94, 2014. [doi:10.3389/fnsys.2014.00094](https://doi.org/10.3389/fnsys.2014.00094). Figure 3 simulates Tekman and Bharucha (1992). {/* CHECK: authors and title are from memory */}
-
-[^moore]: Brian C. J. Moore, Brian R. Glasberg and Robert W. Peters, "Thresholds for hearing mistuned partials as separate tones in harmonic complexes," *Journal of the Acoustical Society of America*, vol. 80, no. 2, pp. 479–483, 1986. [doi:10.1121/1.394043](https://doi.org/10.1121/1.394043).
+[^farbood]: Morwaread M. Farbood, "Memory of a tonal center after modulation," *Music Perception*, vol. 34, no. 1, pp. 71–93, 2016. [PDF](https://bpb-us-e1.wpmucdn.com/wp.nyu.edu/dist/f/11865/files/2020/08/Farbood_MP_2016_Memory_after_Modulation.pdf).
 
 [^lahdelma2016]: Imre Lahdelma and Tuomas Eerola, "Mild dissonance preferred over consonance in single chord perception," *i-Perception*, vol. 7, no. 3, 2016. [doi:10.1177/2041669516655812](https://doi.org/10.1177/2041669516655812). The differences between inversions are calculated from their published data, [doi:10.7910/DVN/GE5PPL](https://doi.org/10.7910/DVN/GE5PPL).
 
 [^bowling]: Daniel L. Bowling, Dale Purves and Kamraan Z. Gill, "Vocal similarity predicts the relative attraction of musical chords," *Proceedings of the National Academy of Sciences*, vol. 115, no. 1, pp. 216–221, 2018. [doi:10.1073/pnas.1713206115](https://doi.org/10.1073/pnas.1713206115). The comparisons are calculated from their ratings as collected in [inconData](https://github.com/pmcharrison/inconData), leaving out chords which double the lowest key at the octave.
 
-[^kuusi]: Tuire Kuusi, "Discrimination and evaluation of trichords," *Music Theory Online*, vol. 15, no. 5, 2009. Open access: [mtosmt.org](https://mtosmt.org/issues/mto.09.15.5/mto.09.15.5.kuusi.html).
+[^jimenez2021]: Ivan Jimenez, Tuire Kuusi and Juha Ojala, "Relative salience of chord-type and chord-voicing changes: A two-oddball paradigm," *Psychology of Music*, 2021. [doi:10.1177/03057356211055214](https://doi.org/10.1177/03057356211055214).
+
+[^jimenez2025]: Ivan Jimenez, Tuire Kuusi, Juha Ojala and Peter M. C. Harrison, "The effect of chord duration on the relative salience of chord-type and voicing changes," *Psychology of Music*, 2025. [doi:10.1177/03057356241247533](https://doi.org/10.1177/03057356241247533).
 
 [^harrison2018]: Counted in the chord collection [hcorp](https://github.com/pmcharrison/hcorp) from Peter M. C. Harrison and Marcus T. Pearce, "An energy-based generative sequence model for testing sensory theories of Western harmony," *Proceedings of the 19th International Society for Music Information Retrieval Conference*, pp. 160–167, 2018. The pop songs are from the McGill Billboard corpus (Burgoyne, 2011) and the jazz tunes from the iRb corpus (Broze and Shanahan, 2013).
-
-[^lahdelma-single]: Imre Lahdelma and Tuomas Eerola, "Single chords convey distinct emotional qualities to both naïve and expert listeners," *Psychology of Music*, vol. 44, no. 1, pp. 37–54, 2016. [doi:10.1177/0305735614552006](https://doi.org/10.1177/0305735614552006).
