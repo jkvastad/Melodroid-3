@@ -14,6 +14,21 @@ performs some form of **clustering**, binning the ratios of real notes onto thei
 The human **just-noticeable difference** (JND, about $0.5$–$1\%$ depending on frequency) 
 can be used to define a relative bin around each ideal fraction — a **cluster target**.
 
+TODO: details on tones in series vs simultaneously:
+* In series we have JND of about 1% for saying "these are different/same"
+* Simultaneous notes (frequency resolution/segregation): 
+    * Can form an overtone series and then a mistuned overtone pops out at 1-3%
+    * For arbitrary notes different pitches are heard at 2-3 semitones (10-20%):
+    Cochlear resolution on the basilar membrane produces "critical bands" of some 10-20% around the reference tone. 
+    Even at very low mistunings (under 15hz) a difference is heard. This raises questions for the semitone as a good fraction - is it simply too large? Or can the brain perceive 16/15 but the ear runs into problems?
+
+JND tells us when two tones in sequence sound as different tones. 
+A similar concept is frequency resolution or segregation, measuring how far off an tone can be and still be heard as part of a pattern.
+This has been tested by mistuning a single overtone until it stands out as a separate sound, which takes $1$–$3\%$ under most conditions.[^moore]
+Bins might then be somewhat wider than JND suggests.
+They might also depend on time, since the mistuning has to be 3-5 times larger to be noticed in a sound lasting 50 ms than in one lasting 1.6 s.
+Keep in mind that this is for the overtones of a single sound, so for separate notes it is only a hint.
+
 A problem arises when two bins overlap: which target does a ratio in the overlap cluster to?
 Writing the bin radius as a ratio $c$, the overlap point between two fractions $a < b$ satisfies
 
@@ -217,3 +232,5 @@ When I loosely speak of "the" full match I am referring to a centered full match
 In HPT, full matches are the basis of perception of harmony.
 In the upcoming chapters i will argue how perception could depend on how the brain recognises full matches in sets of frequencies,
 with e.g. traditional minor flavor intervals, chords and scales are caused by prime 5 in the WPL while the swing and pull from e.g. blues is due to virtual (non-sounding) competing reference points.
+
+[^moore]: Brian C. J. Moore, Brian R. Glasberg and Robert W. Peters, "Thresholds for hearing mistuned partials as separate tones in harmonic complexes," *Journal of the Acoustical Society of America*, vol. 80, no. 2, pp. 479–483, 1986. [doi:10.1121/1.394043](https://doi.org/10.1121/1.394043). Later reviews still build on this result, see Christophe Micheyl and Andrew J. Oxenham, "Pitch, harmonicity and concurrent sound segregation: Psychoacoustical and neurophysiological findings," *Hearing Research*, vol. 266, no. 1–2, pp. 36–51, 2009. Open access: [PMC2885481](https://pmc.ncbi.nlm.nih.gov/articles/PMC2885481/).
