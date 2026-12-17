@@ -106,8 +106,13 @@ report the largest snap the row required.
 
 As above, this $c$ is the symmetric crossover radius, not the distance the image was moved. For
 example, snapping $27/16 \to 5/3$ crosses the syntonic comma $81/80$ (a $1.25\%$ ratio), yet reports
-$c = 1/161 \approx 0.62\%$ — the bin only has to reach halfway to its neighbour, so $c$ is half the
-gap, the same measure as the bin-overlaps table above.
+$c = 1/161 \approx 0.62\%$ — half the gap. The halving is **not** a bin meeting a neighbour halfway:
+$27/16$ is not a good fraction and owns no bin. The **reference** covers the other half. The whole
+set shares one reference frequency, free to move: nudge it up by half the comma and $27/16$ sits
+$0.62\%$ sharp of $5/3$ while the other five fractions sit $0.62\%$ flat of theirs, so one bin radius
+of $0.62\%$ catches all six at once. Only a *fixed* reference would need the full $1.25\% = 2c$. (This
+is the centered-full-match idea of the [octave sweep](#full-match-and-octave-sweep) below — sliding
+the reference minimises the worst-cell distance.)
 
 It is the same *formula* as that table but a different *quantity*: there $c$ was the crossover radius
 between two adjacent good fractions, whereas here $c$ is the largest snap the row required. A $c\,\%$ in these renormalisation tables therefore should not be matched
