@@ -20,10 +20,10 @@ How do pattern bounds transfer to fraction bounds?
 A frequency $f = \frac{p}{q}$ affects a pattern in the following ways:
 
 * $q$ affects pattern length (WPL is lcm of denominators)
-* $p$ affects form - $p$ per $q$ literally means "$p$ cycles of frequency $f$ per $q$ cycles of the reference frequency ($1$)"
-  * Large $f$ ($p \gg q$) means many peaks per reference cycle.
-  * Small $f$ ($p < q$) means less than one peak per cycle, which might make it hard to track.
-* Number of frequencies in the set affect constituent parts
+* $p$ affects form: $p$ per $q$ literally means "$p$ cycles of frequency $f$ per $q$ cycles of the reference frequency ($1$)"
+  * Large $f$ ($p \gg q$) means many peaks per reference cycle, creating pattern noise.
+  * Small $f$ ($p < q$) means less than one peak per cycle, which might make a pattern hard to track.
+* Number of frequencies in the set affect constituent parts.
 
 A **good fraction** is a fraction which reduces complexity on a pattern via these relationships.
 
