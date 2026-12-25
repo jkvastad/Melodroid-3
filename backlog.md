@@ -1,4 +1,7 @@
 # General
+* Wrap up project with focus on the math - patterns -> fractions -> clustering -> lcm families/keyboards -> placements -> melodies and scales.
+  * Add empirical commentary to eah page noting where the math is in agreement/disagreement with empirical results.    
+
 * Note that there is a high severity vulnerability in serialize-javascript <=7.0.4 which is a false alarm because the only input which could be rce is on build side. Just wait for docusaurus to patch it out. Do not npm audit fix --force, which would attempt a breaking major upgrade.
 
 * chord-melody could perhaps be used with a programmable LED keyboard to show which scales are available from pressed keys. 
